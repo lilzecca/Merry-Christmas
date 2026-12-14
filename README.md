@@ -1,6 +1,6 @@
-# 🎄 Merry Christmas Greeting Website
+# ILYccen-By-zecca
 
-A beautiful, animated Christmas greeting website built with React.js, featuring festive animations, interactive elements, and a New Year countdown.
+A personalized Christmas and New Year greeting website created by zecca for ccen.
 
 ## ✨ Features
 
