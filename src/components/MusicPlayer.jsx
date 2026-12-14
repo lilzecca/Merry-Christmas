@@ -6,17 +6,38 @@ const MusicPlayer = () => {
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [audioMissing, setAudioMissing] = useState(false)
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false)
 
   useEffect(() => {
+    let isMounted = true
     const audio = new Audio('/jingle-bells.mp3')
     audio.loop = true
     audio.volume = 0.42
-    audio.preload = 'none'
-    audio.addEventListener('error', () => setAudioMissing(true))
-    audio.addEventListener('ended', () => setIsPlaying(false))
+    audio.preload = 'auto'
+    audio.addEventListener('error', () => {
+      if (isMounted) {
+        setAudioMissing(true)
+        setIsPlaying(false)
+      }
+    })
+    audio.addEventListener('ended', () => {
+      if (isMounted) setIsPlaying(false)
+    })
     audioRef.current = audio
 
+    // Attempt autoplay on entry. Some mobile browsers require a user tap first.
+    audio.play().then(() => {
+      if (isMounted) {
+        setIsPlaying(true)
+        setAudioMissing(false)
+        setAutoplayBlocked(false)
+      }
+    }).catch(() => {
+      if (isMounted) setAutoplayBlocked(true)
+    })
+
     return () => {
+      isMounted = false
       audio.pause()
       audio.removeAttribute('src')
       audio.load()
@@ -28,7 +49,7 @@ const MusicPlayer = () => {
     const audio = audioRef.current
     if (!audio) return
 
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause()
       setIsPlaying(false)
       return
@@ -38,9 +59,11 @@ const MusicPlayer = () => {
       await audio.play()
       setIsPlaying(true)
       setAudioMissing(false)
+      setAutoplayBlocked(false)
     } catch {
       setIsPlaying(false)
-      setAudioMissing(true)
+      if (audio.error) setAudioMissing(true)
+      else setAutoplayBlocked(true)
     }
   }
 
@@ -69,11 +92,15 @@ const MusicPlayer = () => {
         )}
       </button>
       <div className="music-copy">
-        <span className="player-label">{isPlaying ? '正在播放' : '圣诞背景音乐'}</span>
+        <span className="player-label">
+          {isPlaying ? '正在播放' : autoplayBlocked ? '点击播放背景音乐' : '圣诞背景音乐'}
+        </span>
         <span className="player-track">Jingle Bells</span>
       </div>
-      {audioMissing && (
-        <span className="music-hint" role="status">未找到背景音乐文件</span>
+      {(audioMissing || autoplayBlocked) && (
+        <span className="music-hint" role="status">
+          {audioMissing ? '音乐文件暂时无法读取' : '浏览器可能需要手动启动'}
+        </span>
       )}
     </motion.div>
   )
