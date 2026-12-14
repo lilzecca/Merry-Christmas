@@ -7,6 +7,7 @@ import Snowfall from './components/Snowfall'
 import MusicPlayer from './components/MusicPlayer'
 import Countdown from './components/Countdown'
 import Footer from './components/Footer'
+import Letter from './components/Letter'
 import './App.css'
 
 function App() {
@@ -70,6 +71,7 @@ function App() {
 
       <div className="controls">
         <MusicPlayer />
+        <Letter />
 
         <motion.div
           className="control-buttons"
