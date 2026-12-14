@@ -1,124 +1,80 @@
-import { useState, useRef, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import './MusicPlayer.css'
 
 const MusicPlayer = () => {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [hasInteracted, setHasInteracted] = useState(false)
   const audioRef = useRef(null)
-
-  // Sound effects
-  const bellSoundRef = useRef(null)
-  const chimeSoundRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [audioMissing, setAudioMissing] = useState(false)
 
   useEffect(() => {
-    // Create audio elements
-    audioRef.current = new Audio('/christmas-music.mp3')
-    audioRef.current.loop = true
-    audioRef.current.volume = 0.3
-
-    // Create sound effects
-    bellSoundRef.current = new Audio('/bell-sound.mp3')
-    bellSoundRef.current.volume = 0.4
-
-    chimeSoundRef.current = new Audio('/chime-sound.mp3')
-    chimeSoundRef.current.volume = 0.4
+    const audio = new Audio('/jingle-bell-rock.mp3')
+    audio.loop = true
+    audio.volume = 0.42
+    audio.preload = 'none'
+    audio.addEventListener('error', () => setAudioMissing(true))
+    audio.addEventListener('ended', () => setIsPlaying(false))
+    audioRef.current = audio
 
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause()
-        audioRef.current = null
-      }
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      audioRef.current = null
     }
   }, [])
 
-  const togglePlay = () => {
-    if (!hasInteracted) {
-      setHasInteracted(true)
+  const togglePlay = async () => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    if (isPlaying) {
+      audio.pause()
+      setIsPlaying(false)
+      return
     }
 
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause()
-      } else {
-        audioRef.current.play().catch(error => {
-          console.log('Autoplay prevented:', error)
-        })
-      }
-      setIsPlaying(!isPlaying)
-    }
-  }
-
-  const playBell = () => {
-    if (bellSoundRef.current) {
-      bellSoundRef.current.currentTime = 0
-      bellSoundRef.current.play().catch(error => {
-        console.log('Sound effect prevented:', error)
-      })
-    }
-  }
-
-  const playChime = () => {
-    if (chimeSoundRef.current) {
-      chimeSoundRef.current.currentTime = 0
-      chimeSoundRef.current.play().catch(error => {
-        console.log('Sound effect prevented:', error)
-      })
+    try {
+      await audio.play()
+      setIsPlaying(true)
+      setAudioMissing(false)
+    } catch {
+      setIsPlaying(false)
+      setAudioMissing(true)
     }
   }
 
   return (
     <motion.div
       className="music-player"
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.5 }}
+      transition={{ delay: 1, duration: .7 }}
     >
-      <div className="player-controls">
-        <motion.button
-          className={`play-button ${isPlaying ? 'playing' : ''}`}
-          onClick={togglePlay}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          {isPlaying ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" rx="1" />
-              <rect x="14" y="4" width="4" height="16" rx="1" />
-            </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          )}
-        </motion.button>
-
-        <span className="player-label">
-          {isPlaying ? '🎵 Playing' : '🎵 Music'}
-        </span>
+      <button
+        className={`play-button ${isPlaying ? 'playing' : ''}`}
+        onClick={togglePlay}
+        type="button"
+        aria-label={isPlaying ? '暂停背景音乐' : '播放背景音乐'}
+      >
+        {isPlaying ? (
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        ) : (
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        )}
+      </button>
+      <div className="music-copy">
+        <span className="player-label">{isPlaying ? '正在播放' : '圣诞背景音乐'}</span>
+        <span className="player-track">Jingle Bell Rock</span>
       </div>
-
-      <div className="sound-effects">
-        <motion.button
-          className="sound-btn"
-          onClick={playBell}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          title="Ring the bell"
-        >
-          🔔
-        </motion.button>
-
-        <motion.button
-          className="sound-btn"
-          onClick={playChime}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          title="Play chime"
-        >
-          🎐
-        </motion.button>
-      </div>
+      {audioMissing && (
+        <span className="music-hint" role="status">请先添加正版音频文件</span>
+      )}
     </motion.div>
   )
 }
