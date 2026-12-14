@@ -1,36 +1,13 @@
-# Audio Files Directory
+# 背景音乐文件说明
 
-Place your audio files here for the Christmas greeting website to work properly.
+网页播放器已设置为播放《Jingle Bell Rock》，并支持播放与暂停。
 
-## Required Files
+请将你拥有合法网络传播授权的音频文件放入本目录，并命名为：
 
-1. **christmas-music.mp3**
-   - Background Christmas music
-   - Should be 2-5 minutes long
-   - Will loop automatically
+`jingle-bell-rock.mp3`
 
-2. **bell-sound.mp3**
-   - Bell sound effect
-   - 1-3 seconds
-   - Triggered by bell button
+最终路径应为：
 
-3. **chime-sound.mp3**
-   - Chime sound effect
-   - 1-3 seconds
-   - Triggered by chime button
+`public/jingle-bell-rock.mp3`
 
-## Where to Find Free Audio
-
-- Pixabay: https://pixabay.com/music/
-- Freesound: https://freesound.org/
-- YouTube Audio Library: https://youtube.com/audiolibrary
-
-See the main `AUDIO-FILES-NEEDED.md` file in the root directory for detailed instructions.
-
-## Current Status
-
-⚠️ **Audio files are NOT included in this repository.**
-
-You must add them yourself before deploying.
-
-✅ The `tree-icon.svg` file (favicon) is already included.
+请勿上传从未经授权的网站下载的商业录音。上传完成后，Cloudflare Pages 会随下一次 Git 提交自动部署更新。
