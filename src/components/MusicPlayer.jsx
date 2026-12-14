@@ -70,7 +70,7 @@ const MusicPlayer = () => {
       </button>
       <div className="music-copy">
         <span className="player-label">{isPlaying ? '正在播放' : '圣诞背景音乐'}</span>
-        <span className="player-track">铃儿响叮当</span>
+        <span className="player-track">Jingle Bells</span>
       </div>
       {audioMissing && (
         <span className="music-hint" role="status">未找到背景音乐文件</span>
