@@ -1,77 +1,87 @@
-import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import ChristmasTree from './components/ChristmasTree'
-import Elves from './components/Elves'
-import Santa from './components/Santa'
 import Snowfall from './components/Snowfall'
 import MusicPlayer from './components/MusicPlayer'
 import Countdown from './components/Countdown'
-import Footer from './components/Footer'
 import Letter from './components/Letter'
 import './App.css'
 
-function App() {
-  const [snowIntensity, setSnowIntensity] = useState('heavy')
-  const [showCountdown, setShowCountdown] = useState(false)
+const farPines = [
+  { left: 3, width: 13, height: 34, opacity: 0.58 },
+  { left: 15, width: 12, height: 27, opacity: 0.48 },
+  { left: 27, width: 10, height: 22, opacity: 0.34 },
+  { left: 73, width: 11, height: 26, opacity: 0.38 },
+  { left: 85, width: 13, height: 34, opacity: 0.55 },
+  { left: 97, width: 15, height: 42, opacity: 0.62 }
+]
 
-  useEffect(() => {
-    const now = new Date()
-    const currentYear = now.getFullYear()
-    const newYear = new Date(currentYear + 1, 0, 1)
-    const daysUntilNewYear = (newYear - now) / (1000 * 60 * 60 * 24)
-    if (daysUntilNewYear <= 7 && daysUntilNewYear > 0) setShowCountdown(true)
-  }, [])
+const nearPines = [
+  { left: 0, width: 19, height: 55, opacity: 0.88 },
+  { left: 10, width: 12, height: 41, opacity: 0.75 },
+  { left: 23, width: 9, height: 30, opacity: 0.52 },
+  { left: 78, width: 9, height: 30, opacity: 0.52 },
+  { left: 90, width: 12, height: 42, opacity: 0.75 },
+  { left: 100, width: 19, height: 58, opacity: 0.9 }
+]
 
+function ForestPines({ trees, layer }) {
   return (
-    <div className="app">
-      <Snowfall intensity={snowIntensity} />
-      <motion.div
+    <div className={`forest-layer ${layer}`} aria-hidden="true">
+      {trees.map((tree, index) => (
+        <span
+          className="forest-pine"
+          key={index}
+          style={{
+            left: `${tree.left}%`,
+            width: `${tree.width}vw`,
+            height: `${tree.height}vh`,
+            opacity: tree.opacity
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <main className="app">
+      <div className="night-sky" aria-hidden="true" />
+      <ForestPines trees={farPines} layer="forest-far" />
+      <ForestPines trees={nearPines} layer="forest-near" />
+      <div className="snow-ground" aria-hidden="true" />
+      <Snowfall intensity="heavy" />
+
+      <motion.header
         className="greeting-container"
-        initial={{ opacity: 0, y: -30 }}
+        initial={{ opacity: 0, y: -22 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.3, type: 'spring', stiffness: 100 }}
+        transition={{ duration: 1, delay: 0.2 }}
       >
-        <motion.h1
-          className="main-title"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5, type: 'spring', stiffness: 150 }}
-        >
-          祝可爱漂亮的 ccen 圣诞快乐 🎄✨
-        </motion.h1>
-        <motion.p
-          className="subtitle"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
-        >
-          愿这个冬天的温柔与闪耀，都刚好属于你。
-        </motion.p>
-        {showCountdown && <Countdown />}
-      </motion.div>
+        <div className="greeting-eyebrow">❄ 只为你准备的冬日惊喜 ❄</div>
+        <h1 className="main-title">祝可爱漂亮的 ccen 圣诞快乐</h1>
+        <p className="subtitle">愿你被温柔环绕，愿每一个心愿都闪闪发光。</p>
+        <Countdown />
+      </motion.header>
 
-      <div className="scene">
+      <section className="scene" aria-label="雪夜里的圣诞树">
+        <div className="tree-aura" aria-hidden="true" />
         <ChristmasTree />
-        <Elves />
-        <Santa />
-      </div>
+      </section>
 
-      <div className="controls">
+      <motion.section
+        className="controls"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.1, duration: 0.8 }}
+        aria-label="圣诞互动"
+      >
         <MusicPlayer />
         <Letter />
-        <motion.div
-          className="control-buttons"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5 }}
-        >
-          <button className={`control-btn ${snowIntensity === 'heavy' ? 'active' : ''}`} onClick={() => setSnowIntensity('heavy')}>❄️</button>
-          <button className={`control-btn ${snowIntensity === 'minimal' ? 'active' : ''}`} onClick={() => setSnowIntensity('minimal')}>❄</button>
-          <button className="control-btn" onClick={() => setShowCountdown(!showCountdown)}>{showCountdown ? '🎄' : '🎉'}</button>
-        </motion.div>
-      </div>
-      <Footer />
-    </div>
+      </motion.section>
+
+      <div className="scene-caption">在漫天雪花里，收藏属于我们的冬日回忆 ✨</div>
+    </main>
   )
 }
 
