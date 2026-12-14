@@ -1,136 +1,45 @@
 .music-player {
   display: flex;
-  flex-direction: row;
-  gap: 0.6rem;
   align-items: center;
-  padding: 0.6rem 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50px;
-  backdrop-filter: blur(10px);
-}
-
-.player-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  gap: 12px;
+  min-width: 218px;
+  max-width: min(100%, 330px);
+  padding: 9px 17px 9px 10px;
+  border: 1px solid rgba(255, 238, 205, .34);
+  border-radius: 999px;
+  color: #fff8e9;
+  background: linear-gradient(135deg, rgba(238, 246, 249, .16), rgba(255, 255, 255, .07));
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
 }
 
 .play-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
   width: 42px;
   height: 42px;
+  border: 1px solid rgba(255, 255, 255, .25);
   border-radius: 50%;
-  border: none;
-  background: linear-gradient(135deg, #c41e3a, #a01528);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #fff;
+  background: linear-gradient(145deg, #c94b50, #922c3c);
+  box-shadow: 0 3px 15px rgba(190, 53, 66, .4);
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 3px 12px rgba(196, 30, 58, 0.4);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 
-.play-button:hover {
-  background: linear-gradient(135deg, #d42e48, #c41e3a);
-  box-shadow: 0 4px 16px rgba(196, 30, 58, 0.6);
-  transform: scale(1.05);
-}
+.play-button:hover { transform: scale(1.06); box-shadow: 0 5px 19px rgba(190, 53, 66, .52); }
+.play-button:active { transform: scale(.96); }
+.play-button.playing { background: linear-gradient(145deg, #397d5b, #20533f); box-shadow: 0 3px 15px rgba(53, 130, 89, .36); }
 
-.play-button.playing {
-  background: linear-gradient(135deg, #2d6a3e, #1e5128);
-  box-shadow: 0 3px 12px rgba(45, 106, 62, 0.4);
-}
-
-.play-button.playing:hover {
-  background: linear-gradient(135deg, #3a7f4f, #2d6a3e);
-  box-shadow: 0 4px 16px rgba(45, 106, 62, 0.6);
-}
-
-.player-label {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: white;
-  white-space: nowrap;
-}
-
-.sound-effects {
-  display: flex;
-  gap: 0.5rem;
-  padding-left: 0.5rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.sound-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sound-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.1);
-}
-
-.sound-btn:active {
-  transform: scale(0.95);
-}
-
-@media (max-width: 768px) {
-  .music-player {
-    gap: 0.5rem;
-    padding: 0.5rem 0.8rem;
-  }
-
-  .play-button {
-    width: 40px;
-    height: 40px;
-  }
-
-  .player-label {
-    font-size: 0.8rem;
-  }
-
-  .sound-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1.1rem;
-  }
-}
+.music-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.player-label { color: #fffaf0; font-size: .82rem; font-weight: 650; }
+.player-track { color: rgba(255, 239, 207, .78); font-size: .72rem; letter-spacing: .06em; }
+.music-hint { margin-left: auto; color: #ffe1a3; font-size: .64rem; max-width: 110px; line-height: 1.35; }
 
 @media (max-width: 480px) {
-  .music-player {
-    gap: 0.4rem;
-    padding: 0.4rem 0.7rem;
-  }
-
-  .play-button {
-    width: 38px;
-    height: 38px;
-  }
-
-  .player-label {
-    font-size: 0.75rem;
-  }
-
-  .sound-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 1rem;
-  }
-
-  .sound-effects {
-    gap: 0.4rem;
-    padding-left: 0.4rem;
-  }
+  .music-player { gap: 10px; padding: 8px 14px 8px 9px; }
+  .play-button { flex-basis: 40px; width: 40px; height: 40px; }
+  .player-label { font-size: .78rem; }
+  .player-track { font-size: .68rem; }
 }
