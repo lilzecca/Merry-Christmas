@@ -4,13 +4,13 @@ import './Snowfall.css'
 
 const Snowfall = ({ intensity = 'heavy' }) => {
   const snowflakes = useMemo(() => {
-    const count = intensity === 'heavy' ? 80 : 30
+    const count = intensity === 'heavy' ? 130 : 30
 
     return Array.from({ length: count }, (_, i) => {
       const depth = Math.random()
-      const size = depth < 0.3 ? 2 + Math.random() * 3 :
-                   depth < 0.6 ? 4 + Math.random() * 4 :
-                   6 + Math.random() * 6
+      const size = depth < 0.38 ? 2 + Math.random() * 3 :
+                   depth < 0.72 ? 4 + Math.random() * 4 :
+                   7 + Math.random() * 5
 
       // More realistic fall speed based on size
       const fallDuration = 8 + (12 - size) * 1.5 + Math.random() * 5
