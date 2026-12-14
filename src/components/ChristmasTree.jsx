@@ -1,148 +1,77 @@
 import { motion } from 'framer-motion'
 import './ChristmasTree.css'
 
-const ChristmasTree = () => {
-  const lights = Array.from({ length: 25 }, (_, i) => {
-    const colors = ['#ff0000', '#ffd700', '#00ff00', '#0066ff', '#ff6b9d', '#ff8c00']
-    return {
-      id: i,
-      left: `${15 + Math.random() * 70}%`,
-      top: `${10 + Math.random() * 75}%`,
-      delay: Math.random() * 3,
-      duration: 1 + Math.random() * 1.5,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    }
-  })
+// Deliberately fixed positions: every decoration stays within the silhouette.
+const lights = [
+  { id: 1, left: 47, top: 12, color: '#ffe7a3' },
+  { id: 2, left: 56, top: 17, color: '#fff1c2' },
+  { id: 3, left: 41, top: 23, color: '#ffe7a3' },
+  { id: 4, left: 61, top: 29, color: '#fff1c2' },
+  { id: 5, left: 34, top: 34, color: '#ffe7a3' },
+  { id: 6, left: 49, top: 38, color: '#fff1c2' },
+  { id: 7, left: 66, top: 42, color: '#ffe7a3' },
+  { id: 8, left: 28, top: 49, color: '#fff1c2' },
+  { id: 9, left: 42, top: 54, color: '#ffe7a3' },
+  { id: 10, left: 58, top: 57, color: '#fff1c2' },
+  { id: 11, left: 73, top: 62, color: '#ffe7a3' },
+  { id: 12, left: 34, top: 69, color: '#fff1c2' },
+  { id: 13, left: 49, top: 73, color: '#ffe7a3' },
+  { id: 14, left: 65, top: 78, color: '#fff1c2' }
+]
 
-  const ornaments = Array.from({ length: 8 }, (_, i) => {
-    const colors = ['#ff0000', '#ffd700', '#0066ff', '#ff00ff', '#00ff00', '#ff69b4']
-    return {
-      id: i,
-      left: `${20 + Math.random() * 60}%`,
-      top: `${20 + Math.random() * 65}%`,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: 15 + Math.random() * 10,
-      delay: Math.random() * 2
-    }
-  })
+const ornaments = [
+  { id: 1, left: 50, top: 24, color: '#c94f54' },
+  { id: 2, left: 37, top: 39, color: '#e7bd62' },
+  { id: 3, left: 63, top: 43, color: '#c94f54' },
+  { id: 4, left: 29, top: 58, color: '#e7bd62' },
+  { id: 5, left: 49, top: 61, color: '#c94f54' },
+  { id: 6, left: 70, top: 64, color: '#e7bd62' },
+  { id: 7, left: 39, top: 78, color: '#c94f54' },
+  { id: 8, left: 59, top: 81, color: '#e7bd62' }
+]
 
+export default function ChristmasTree() {
   return (
     <motion.div
       className="christmas-tree"
-      initial={{ scale: 0, opacity: 0, y: 50 }}
-      animate={{
-        scale: 1,
-        opacity: 1,
-        y: 0,
-        rotate: [0, -0.5, 0.5, 0]
-      }}
-      transition={{
-        scale: { duration: 1.5, delay: 0.3, type: "spring", stiffness: 80, damping: 12 },
-        opacity: { duration: 1.5, delay: 0.3 },
-        y: { duration: 1.5, delay: 0.3, type: "spring", stiffness: 80 },
-        rotate: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }
-      }}
+      initial={{ scale: 0.92, opacity: 0, y: 28 }}
+      animate={{ scale: 1, opacity: 1, y: 0 }}
+      transition={{ duration: 1.1, delay: 0.25, type: 'spring', stiffness: 85, damping: 14 }}
     >
-      {/* Tree layers with gentle sway */}
-      <motion.div
-        className="tree-layer tree-layer-1"
-        animate={{ rotate: [-1, 1, -1] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="tree-layer tree-layer-2"
-        animate={{ rotate: [-0.8, 0.8, -0.8] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.1 }}
-      />
-      <motion.div
-        className="tree-layer tree-layer-3"
-        animate={{ rotate: [-0.6, 0.6, -0.6] }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-      />
-      <motion.div
-        className="tree-layer tree-layer-4"
-        animate={{ rotate: [-0.4, 0.4, -0.4] }}
-        transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-      />
-
-      {/* Tree trunk */}
-      <div className="tree-trunk"></div>
-
-      {/* Star on top with realistic twinkle */}
       <motion.div
         className="tree-star"
-        animate={{
-          rotate: [0, 10, -10, 0],
-          scale: [1, 1.15, 0.95, 1],
-          filter: [
-            'brightness(1) drop-shadow(0 0 10px #ffd700)',
-            'brightness(1.3) drop-shadow(0 0 20px #ffd700)',
-            'brightness(1) drop-shadow(0 0 10px #ffd700)'
-          ]
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+        animate={{ scale: [1, 1.08, 1], filter: ['brightness(1)', 'brightness(1.25)', 'brightness(1)'] }}
+        transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
       >
         ⭐
       </motion.div>
 
-      {/* Animated lights with realistic twinkling */}
-      {lights.map(light => (
-        <motion.div
-          key={`light-${light.id}`}
-          className="tree-light"
-          style={{
-            left: light.left,
-            top: light.top,
-            backgroundColor: light.color
-          }}
-          animate={{
-            opacity: [0.4, 1, 0.6, 1, 0.4],
-            scale: [0.9, 1.1, 0.95, 1.05, 0.9],
-            boxShadow: [
-              `0 0 5px ${light.color}`,
-              `0 0 15px ${light.color}`,
-              `0 0 8px ${light.color}`,
-              `0 0 12px ${light.color}`,
-              `0 0 5px ${light.color}`
-            ]
-          }}
-          transition={{
-            duration: light.duration,
-            delay: light.delay,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-      ))}
+      <div className="tree-layer tree-layer-1" />
+      <div className="tree-layer tree-layer-2" />
+      <div className="tree-layer tree-layer-3" />
+      <div className="tree-layer tree-layer-4" />
+      <div className="tree-trunk" />
 
-      {/* Ornaments with subtle swing */}
-      {ornaments.map(ornament => (
-        <motion.div
-          key={`ornament-${ornament.id}`}
-          className="ornament"
-          style={{
-            left: ornament.left,
-            top: ornament.top,
-            backgroundColor: ornament.color,
-            width: ornament.size,
-            height: ornament.size
-          }}
-          animate={{
-            rotate: [-2, 2, -2],
-            y: [0, -2, 0]
-          }}
-          transition={{
-            rotate: { duration: 2 + ornament.delay, repeat: Infinity, ease: "easeInOut" },
-            y: { duration: 1.5 + ornament.delay, repeat: Infinity, ease: "easeInOut" }
-          }}
-        />
-      ))}
+      <div className="tree-decorations">
+        {lights.map((light) => (
+          <motion.span
+            key={`light-${light.id}`}
+            className="tree-light"
+            style={{ left: `${light.left}%`, top: `${light.top}%`, backgroundColor: light.color }}
+            animate={{ opacity: [0.55, 1, 0.7], scale: [0.85, 1.15, 0.9] }}
+            transition={{ duration: 1.8 + (light.id % 4) * 0.35, delay: (light.id % 5) * 0.22, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
+        {ornaments.map((ornament) => (
+          <motion.span
+            key={`ornament-${ornament.id}`}
+            className="ornament"
+            style={{ left: `${ornament.left}%`, top: `${ornament.top}%`, backgroundColor: ornament.color }}
+            animate={{ y: [0, -2, 0] }}
+            transition={{ duration: 2.8 + (ornament.id % 3) * 0.4, delay: ornament.id * 0.12, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
+      </div>
     </motion.div>
   )
 }
-
-export default ChristmasTree
