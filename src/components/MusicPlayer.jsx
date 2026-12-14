@@ -8,7 +8,7 @@ const MusicPlayer = () => {
   const [audioMissing, setAudioMissing] = useState(false)
 
   useEffect(() => {
-    const audio = new Audio('/jingle-bell-rock.mp3')
+    const audio = new Audio('/jingle-bells.mp3')
     audio.loop = true
     audio.volume = 0.42
     audio.preload = 'none'
@@ -70,10 +70,10 @@ const MusicPlayer = () => {
       </button>
       <div className="music-copy">
         <span className="player-label">{isPlaying ? '正在播放' : '圣诞背景音乐'}</span>
-        <span className="player-track">Jingle Bell Rock</span>
+        <span className="player-track">铃儿响叮当</span>
       </div>
       {audioMissing && (
-        <span className="music-hint" role="status">请先添加正版音频文件</span>
+        <span className="music-hint" role="status">未找到背景音乐文件</span>
       )}
     </motion.div>
   )
