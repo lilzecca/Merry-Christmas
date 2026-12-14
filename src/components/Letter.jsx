@@ -43,7 +43,7 @@ const Letter = () => {
           <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="letter-card quiz-card" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
               <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
-              <div className="letter-kicker">A LITTLE MEMORY QUIZ</div>
+              <div className="letter-kicker">圣诞回忆小问答</div>
               <div className="quiz-icon">🎄</div>
               <h2>先回答一个小问题</h2>
               <p className="quiz-question">上一次圣诞节的时候，zecca 在哪里？</p>
@@ -67,7 +67,7 @@ const Letter = () => {
           <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.article className="letter-card opened-letter" initial={{ y: 28, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
               <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
-              <div className="letter-kicker">A CHRISTMAS LETTER FOR CCEN</div>
+              <div className="letter-kicker">一封写给 ccen 的圣诞信</div>
               <div className="letter-top-icon">🎄 ✨ 💌</div>
               <h2>写给可爱漂亮的 ccen</h2>
               <div className="letter-body">
