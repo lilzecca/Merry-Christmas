@@ -58,3 +58,37 @@
     animation: none;
   }
 }
+
+
+/* The single page light switch controls all tree lights together. */
+.tree-garland-wire,
+.tree-star-aura,
+.tree-star-core,
+.tree-light,
+.tree-star {
+  transition: opacity .25s ease;
+}
+
+.christmas-tree.lights-off .tree-light {
+  animation: none;
+  opacity: .12;
+  filter: none;
+}
+
+.christmas-tree.lights-off .tree-garland-wire {
+  opacity: .22;
+}
+
+.christmas-tree.lights-off .tree-star {
+  animation: none;
+  opacity: .32;
+  filter: none;
+}
+
+.christmas-tree.lights-off .tree-star-aura {
+  opacity: .1;
+}
+
+.christmas-tree.lights-off .tree-star-core {
+  opacity: .18;
+}
