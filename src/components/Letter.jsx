@@ -9,7 +9,7 @@ const Letter = () => {
 
   const checkAnswer = (event) => {
     event.preventDefault()
-    if (answer.trim().replace(/\\s/g, '') === '学校') {
+    if (answer.trim().replace(/\s/g, '') === '学校') {
       setError('')
       setStage('open')
     } else {
