@@ -1,3 +1,41 @@
+.countdown-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.countdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 17px;
+  border: 1px solid rgba(244, 218, 158, .36);
+  border-radius: 999px;
+  color: #f8e5b5;
+  background: rgba(8, 28, 43, .48);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.countdown-trigger:hover {
+  border-color: rgba(244, 218, 158, .62);
+  background: rgba(18, 48, 66, .68);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .2), 0 0 15px rgba(244, 218, 158, .1);
+}
+
+.countdown-trigger:focus-visible {
+  outline: 2px solid #f4d99b;
+  outline-offset: 3px;
+}
+
 .countdown-container {
   width: fit-content;
   max-width: 100%;
@@ -50,6 +88,8 @@
 .new-year-message p { color: #fff8eb; font-size: .86rem; }
 
 @media (max-width: 480px) {
+  .countdown-widget { gap: 7px; }
+  .countdown-trigger { padding: 8px 15px; font-size: .74rem; }
   .countdown-container { margin-top: 8px; padding: 8px 11px; }
   .countdown-grid { gap: 4px; }
   .countdown-value { min-width: 32px; padding: 4px 3px; }
