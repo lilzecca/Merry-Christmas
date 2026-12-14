@@ -1,3 +1,5 @@
+import './ChristmasGifts.css'
+
 const ChristmasGifts = ({ lightsOn = true }) => (
   <div className={`gift-display ${lightsOn ? 'lights-on' : 'lights-off'}`} aria-hidden="true">
     <div className="gift-box gift-box--red gift-box--left">
