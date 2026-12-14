@@ -24,7 +24,7 @@ const Countdown = () => {
     return () => window.clearInterval(timer)
   }, [])
 
-  const isNewYear = timeLeft.difference <= 0
+  const now = new Date()\n  const isNewYear = now.getMonth() === 0 && now.getDate() === 1
 
   return (
     <motion.div
