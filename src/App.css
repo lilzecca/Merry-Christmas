@@ -184,3 +184,62 @@
   .scene { min-height: 210px; }
   .greeting-container { transform: scale(.94); transform-origin: top center; }
 }
+
+
+/* Compact shared switch for the tree and gift-box lights. */
+.lights-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 31px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 226, 169, .38);
+  border-radius: 999px;
+  color: rgba(255, 248, 233, .92);
+  background: rgba(255, 246, 225, .1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(8px);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lights-toggle:focus-visible {
+  outline: 2px solid #ffe6a0;
+  outline-offset: 3px;
+}
+
+.lights-toggle-indicator {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #8d99a0;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+.lights-toggle.is-on .lights-toggle-indicator {
+  background: #ffe49a;
+  box-shadow: 0 0 8px rgba(255, 220, 133, .8);
+}
+
+.lights-toggle-state {
+  color: rgba(255, 232, 190, .65);
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+.lights-toggle.is-off .lights-toggle-state {
+  color: rgba(255, 255, 255, .45);
+}
+
+@media (max-width: 480px) {
+  .lights-toggle {
+    min-height: 29px;
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+}
