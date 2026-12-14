@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ChristmasTree from './components/ChristmasTree'
+import ChristmasGifts from './components/ChristmasGifts'
 import Snowfall from './components/Snowfall'
 import MusicPlayer from './components/MusicPlayer'
 import Countdown from './components/Countdown'
@@ -44,6 +46,8 @@ function ForestPines({ trees, layer }) {
 }
 
 function App() {
+  const [lightsOn, setLightsOn] = useState(true)
+
   return (
     <main className="app">
       <div className="night-sky" aria-hidden="true" />
@@ -66,7 +70,8 @@ function App() {
 
       <section className="scene" aria-label="雪夜里的圣诞树">
         <div className="tree-aura" aria-hidden="true" />
-        <ChristmasTree />
+        <ChristmasTree lightsOn={lightsOn} />
+        <ChristmasGifts lightsOn={lightsOn} />
       </section>
 
       <motion.section
@@ -76,6 +81,17 @@ function App() {
         transition={{ delay: 1.1, duration: 0.8 }}
         aria-label="圣诞互动"
       >
+        <button
+          type="button"
+          className={'lights-toggle ' + (lightsOn ? 'is-on' : 'is-off')}
+          onClick={() => setLightsOn(value => !value)}
+          aria-pressed={lightsOn}
+          aria-label={lightsOn ? '关闭装饰灯' : '打开装饰灯'}
+        >
+          <span className="lights-toggle-indicator" aria-hidden="true" />
+          <span className="lights-toggle-label">{lightsOn ? '灯光常亮' : '灯光已关闭'}</span>
+          <span className="lights-toggle-state">{lightsOn ? 'ON' : 'OFF'}</span>
+        </button>
         <MusicPlayer />
         <Letter />
       </motion.section>
