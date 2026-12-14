@@ -23,9 +23,9 @@ const ornaments = [
   [145, 302, 6.5, 'pearl']
 ]
 
-const ChristmasTree = () => (
+const ChristmasTree = ({ lightsOn = true }) => (
   <motion.div
-    className="christmas-tree"
+    className={'christmas-tree ' + (lightsOn ? 'lights-on' : 'lights-off')}
     initial={{ opacity: 0, y: 24, scale: .94 }}
     animate={{ opacity: 1, y: 0, scale: 1 }}
     transition={{ duration: 1.15, delay: .25, type: 'spring', stiffness: 75, damping: 15 }}
@@ -85,7 +85,7 @@ const ChristmasTree = () => (
       </defs>
 
       <ellipse cx="170" cy="437" rx="128" ry="22" fill="url(#treeGlow)" />
-      <circle cx="170" cy="34" r="34" fill="url(#starAura)" />
+      <circle className="tree-star-aura" cx="170" cy="34" r="34" fill="url(#starAura)" />
       <path d="M146 370 H194 V451 H146 Z" fill="url(#wood)" />
       <path d="M170 26 C157 55 147 77 135 101 H157 C139 126 122 151 105 177 H135 C110 209 82 246 55 283 H137 V390 H203 V283 H285 C258 246 230 209 205 177 H235 C218 151 201 126 183 101 H205 C193 77 183 55 170 26Z" fill="url(#pineGreen)" filter="url(#softGlow)" />
 
@@ -93,9 +93,9 @@ const ChristmasTree = () => (
       <path d="M136 101 C151 110 188 110 204 101 M105 177 C127 188 212 188 235 177 M55 283 C90 298 250 298 285 283" stroke="#d8edf0" strokeOpacity=".84" strokeWidth="6" fill="none" strokeLinecap="round" />
       <path d="M136 101 C151 110 188 110 204 101 M105 177 C127 188 212 188 235 177 M55 283 C90 298 250 298 285 283" stroke="#fff" strokeOpacity=".55" strokeWidth="2" fill="none" strokeLinecap="round" />
 
-      <path d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="#805b2e" strokeOpacity=".45" strokeWidth="7" strokeLinecap="round" />
-      <path d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="url(#goldWire)" strokeWidth="4.5" strokeLinecap="round" />
-      <path d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="#fff2c5" strokeOpacity=".62" strokeWidth="1.1" strokeLinecap="round" />
+      <path className="tree-garland-wire tree-garland-shadow" d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="#805b2e" strokeOpacity=".45" strokeWidth="7" strokeLinecap="round" />
+      <path className="tree-garland-wire" d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="url(#goldWire)" strokeWidth="4.5" strokeLinecap="round" />
+      <path className="tree-garland-wire" d="M150 112 C220 139 111 176 205 206 C278 235 102 258 183 293 C249 322 110 348 174 377" fill="none" stroke="#fff2c5" strokeOpacity=".62" strokeWidth="1.1" strokeLinecap="round" />
 
       {lights.map(([cx, cy], index) => (
         <circle
@@ -144,7 +144,7 @@ const ChristmasTree = () => (
         <path d="M183 351 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5Z" />
       </g>
 
-      <circle cx="170" cy="34" r="14" fill="url(#starAura)" />
+      <circle className="tree-star-aura" cx="170" cy="34" r="14" fill="url(#starAura)" />
       <path
         className="tree-star"
         d="M170 5 L178 26 L199 28 L183 42 L188 63 L170 51 L152 63 L157 42 L141 28 L162 26 Z"
@@ -153,7 +153,7 @@ const ChristmasTree = () => (
         strokeWidth="2"
         filter="url(#softGlow)"
       />
-      <path d="M170 15 L174 29 L188 30 L177 39 L181 52 L170 44 L159 52 L163 39 L152 30 L166 29 Z" fill="#fff4cc" fillOpacity=".42" />
+      <path className="tree-star-core" d="M170 15 L174 29 L188 30 L177 39 L181 52 L170 44 L159 52 L163 39 L152 30 L166 29 Z" fill="#fff4cc" fillOpacity=".42" />
     </svg>
   </motion.div>
 )
