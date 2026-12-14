@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ChristmasTree from './components/ChristmasTree'
-import ChristmasGifts from './components/ChristmasGifts'
 import Snowfall from './components/Snowfall'
 import MusicPlayer from './components/MusicPlayer'
 import Countdown from './components/Countdown'
@@ -71,7 +70,6 @@ function App() {
       <section className="scene" aria-label="雪夜里的圣诞树">
         <div className="tree-aura" aria-hidden="true" />
         <ChristmasTree lightsOn={lightsOn} />
-        <ChristmasGifts lightsOn={lightsOn} />
       </section>
 
       <motion.section
