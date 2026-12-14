@@ -9,6 +9,7 @@ const tracks = [
 
 const MusicPlayer = () => {
   const audioRefs = useRef([])
+  const gestureCleanupRef = useRef(() => {})
   const [playing, setPlaying] = useState([false, false])
   const [autoplayBlocked, setAutoplayBlocked] = useState(false)
   const [missing, setMissing] = useState([false, false])
@@ -30,18 +31,70 @@ const MusicPlayer = () => {
       return audio
     })
 
-    // Start with the first track; mobile browsers may require a user gesture.
-    audios[0].play().then(() => {
-      if (mounted) {
-        setPlaying([true, false])
-        setAutoplayBlocked(false)
+    // Try audible autoplay immediately. Some browsers reject it until a user gesture.
+    let gestureListenersActive = true
+    let startingFirstTrack = false
+
+    const removeGestureListeners = () => {
+      if (!gestureListenersActive) return
+      gestureListenersActive = false
+      window.removeEventListener('pointerdown', resumeFirstTrack, true)
+      window.removeEventListener('touchstart', resumeFirstTrack, true)
+      window.removeEventListener('keydown', resumeFirstTrack, true)
+    }
+    gestureCleanupRef.current = removeGestureListeners
+
+    const playFirstTrack = () => {
+      const first = audios[0]
+      if (!mounted || !first || startingFirstTrack || !first.paused) return
+
+      startingFirstTrack = true
+      const playback = first.play()
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          startingFirstTrack = false
+          if (mounted) {
+            setPlaying([true, false])
+            setAutoplayBlocked(false)
+          }
+          removeGestureListeners()
+        }).catch(() => {
+          startingFirstTrack = false
+          if (mounted) setAutoplayBlocked(true)
+        })
+      } else {
+        startingFirstTrack = false
+        if (mounted) {
+          setPlaying([true, false])
+          setAutoplayBlocked(false)
+        }
+        removeGestureListeners()
       }
-    }).catch(() => {
-      if (mounted) setAutoplayBlocked(true)
-    })
+    }
+
+    function resumeFirstTrack(event) {
+      // The dedicated play button handles its own click; don't start on pointerdown
+      // and immediately pause again when its click handler runs.
+      if (event?.target?.closest?.('.play-button')) return
+      if (!audios[0]?.paused) {
+        removeGestureListeners()
+        return
+      }
+      playFirstTrack()
+    }
+
+    // Retry on the first real page interaction. This supports browsers that block
+    // audible autoplay until a user gesture, including mobile Safari.
+    window.addEventListener('pointerdown', resumeFirstTrack, true)
+    window.addEventListener('touchstart', resumeFirstTrack, { capture: true, passive: true })
+    window.addEventListener('keydown', resumeFirstTrack, true)
+
+    playFirstTrack()
 
     return () => {
       mounted = false
+      removeGestureListeners()
+      gestureCleanupRef.current = () => {}
       audios.forEach(audio => {
         audio.pause()
         audio.removeAttribute('src')
@@ -65,7 +118,10 @@ const MusicPlayer = () => {
       await audio.play()
       setPlaying(previous => previous.map((value, i) => i === index ? true : value))
       setMissing(previous => previous.map((value, i) => i === index ? false : value))
-      if (index === 0) setAutoplayBlocked(false)
+      if (index === 0) {
+        setAutoplayBlocked(false)
+        gestureCleanupRef.current()
+      }
     } catch {
       setPlaying(previous => previous.map((value, i) => i === index ? false : value))
       setMissing(previous => previous.map((value, i) => i === index ? Boolean(audio.error) : value))
