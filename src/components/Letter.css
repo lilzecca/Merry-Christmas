@@ -6,7 +6,12 @@
   background: linear-gradient(135deg, rgba(255,246,225,.18), rgba(205,155,119,.16));
   box-shadow: 0 8px 28px rgba(0,0,0,.18); backdrop-filter: blur(12px);
 }
+.envelope-icon-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .envelope-icon { font-size: 27px; }
+.envelope-lock {
+  position: absolute; right: -10px; bottom: -3px; font-size: 13px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.28));
+}
 .envelope-label { font-size: 14px; font-weight: 650; letter-spacing: .08em; }
 .envelope-hint { color: rgba(255,248,233,.72); font-size: 11px; }
 .letter-overlay {
@@ -39,6 +44,32 @@
 }
 .quiz-error { margin: -3px 0 0; color: #b34d4d; font-size: 12px; }
 .quiz-footnote { margin: 17px 0 0; color: #a18a72; font-size: 11px; }
+
+/* Locked notice uses the same warm paper-and-gold treatment as the quiz card. */
+.locked-card { padding-top: 34px; }
+.locked-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 66px; height: 66px; margin: 22px auto 10px;
+  border: 1px solid rgba(190,151,96,.42); border-radius: 50%;
+  background: radial-gradient(circle, #fffdf5, #f1dfbf);
+  box-shadow: 0 6px 22px rgba(151,108,57,.13);
+  font-size: 29px;
+}
+.locked-card h2 { margin: 11px 0 8px; }
+.locked-message {
+  margin: 12px 0 17px; color: #9a6048; font-family: Georgia, serif;
+  font-size: 19px; font-weight: 700; letter-spacing: .04em;
+}
+.locked-divider {
+  display: flex; align-items: center; gap: 12px; margin: 0 auto 14px;
+  width: min(100%, 190px); color: #c39b61;
+}
+.locked-divider::before, .locked-divider::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d9bf94);
+}
+.locked-divider::after { transform: scaleX(-1); }
+.locked-footnote { margin: 0 0 22px; color: #9b856d; font-size: 12px; line-height: 1.8; }
+.locked-confirm { min-width: 150px; }
 .opened-letter { text-align: left; padding: 28px 27px 24px; }
 .opened-letter .letter-kicker, .opened-letter h2, .letter-top-icon, .letter-bottom { text-align: center; }
 .letter-top-icon { margin: 14px 0 4px; font-size: 21px; }
