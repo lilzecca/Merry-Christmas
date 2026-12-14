@@ -17,11 +17,11 @@
 }
 
 .gift-box--left {
-  left: calc(50% - 270px);
+  left: calc(50% - clamp(117.5px, 14.5vw, 182.5px) - clamp(58px, 7.2vw, 94px) - 10px);
 }
 
 .gift-box--right {
-  left: calc(50% + 176px);
+  left: calc(50% + clamp(117.5px, 14.5vw, 182.5px) + 10px);
   width: clamp(62px, 7.5vw, 98px);
   height: clamp(56px, 9.2vh, 91px);
 }
@@ -149,13 +149,13 @@
 
 @media (max-width: 768px) {
   .gift-box--left {
-    left: calc(50% - 210px);
+    left: calc(50% - min(33vw, 155px) - clamp(52px, 9vw, 70px) - 10px);
     width: clamp(52px, 9vw, 70px);
     height: clamp(48px, 8vh, 66px);
   }
 
   .gift-box--right {
-    left: calc(50% + 145px);
+    left: calc(50% + min(33vw, 155px) + 10px);
     width: clamp(54px, 9.5vw, 74px);
     height: clamp(50px, 8.5vh, 70px);
   }
