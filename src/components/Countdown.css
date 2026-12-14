@@ -1,103 +1,58 @@
 .countdown-container {
-  margin: 0.5rem 0;
-  padding: 0.8rem 1.2rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  max-width: 450px;
-  width: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px auto 0;
+  padding: 9px 16px 10px;
+  border: 1px solid rgba(244, 218, 158, .28);
+  border-radius: 15px;
+  background: rgba(8, 28, 43, .42);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 .countdown-title {
-  font-size: clamp(0.9rem, 2vw, 1.1rem);
-  font-weight: 500;
-  color: #ffd700;
+  margin: 0 0 7px;
+  color: #f4d99b;
+  font-size: clamp(.72rem, 1.7vw, .9rem);
+  font-weight: 550;
+  letter-spacing: .2em;
   text-align: center;
-  margin-bottom: 0.6rem;
-  text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  text-shadow: 0 0 12px rgba(255, 215, 125, .32);
 }
 
 .countdown-grid {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(0.3rem, 1vw, 0.6rem);
-  flex-wrap: nowrap;
+  gap: clamp(5px, 1vw, 10px);
 }
 
-.countdown-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-}
-
+.countdown-unit { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .countdown-value {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, rgba(196, 30, 58, 0.25), rgba(45, 106, 62, 0.25));
-  padding: clamp(0.3rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 0.8rem);
+  min-width: clamp(35px, 5vw, 48px);
+  padding: 4px 5px;
+  border: 1px solid rgba(255,255,255,.13);
   border-radius: 8px;
-  min-width: clamp(35px, 8vw, 50px);
+  color: #fff9ed;
+  background: linear-gradient(145deg, rgba(186, 69, 75, .28), rgba(255,255,255,.08));
+  font-size: clamp(1.1rem, 2.7vw, 1.55rem);
+  font-weight: 750;
+  line-height: 1.2;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(0,0,0,.2);
 }
+.countdown-label { color: rgba(245, 239, 222, .78); font-size: .62rem; letter-spacing: .08em; }
+.countdown-separator { color: #f1d58f; font-size: 1.1rem; font-weight: 700; margin-top: -7px; }
 
-.countdown-label {
-  font-size: clamp(0.5rem, 1vw, 0.65rem);
-  font-weight: 400;
-  color: #e0e6ed;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.countdown-separator {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-weight: 700;
-  color: #ffd700;
-  margin: 0 clamp(0.1rem, 0.5vw, 0.2rem);
-  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
-}
-
-.new-year-message {
-  text-align: center;
-  padding: 2rem;
-}
-
-.new-year-message h2 {
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  font-weight: 700;
-  color: #ffd700;
-  margin-bottom: 1rem;
-  text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
-}
-
-.new-year-message p {
-  font-size: clamp(1rem, 2.5vw, 1.4rem);
-  color: #fff;
-  font-weight: 400;
-}
-
-@media (max-width: 768px) {
-  .countdown-container {
-    padding: 1.5rem;
-  }
-}
+.new-year-message { padding: 5px 12px; text-align: center; }
+.new-year-message h2 { margin: 0 0 5px; color: #ffe29b; font-size: clamp(1.45rem, 4vw, 2.4rem); text-shadow: 0 0 20px rgba(255,210,105,.45); }
+.new-year-message p { color: #fff8eb; font-size: .86rem; }
 
 @media (max-width: 480px) {
-  .countdown-container {
-    padding: 1rem;
-  }
-
-  .countdown-grid {
-    gap: 0.3rem;
-  }
-
-  .countdown-separator {
-    margin: 0 0.1rem;
-  }
+  .countdown-container { margin-top: 8px; padding: 8px 11px; }
+  .countdown-grid { gap: 4px; }
+  .countdown-value { min-width: 32px; padding: 4px 3px; }
+  .countdown-label { font-size: .58rem; }
+  .countdown-separator { margin-top: -6px; font-size: 1rem; }
 }
