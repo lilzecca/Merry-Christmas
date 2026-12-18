@@ -1,7 +1,8 @@
 .christmas-tree {
   position: relative;
-  width: clamp(235px, 29vw, 365px);
-  height: clamp(320px, 51vh, 470px);
+  width: clamp(230px, 32vw, 420px);
+  aspect-ratio: 1184 / 1296;
+  height: auto;
   flex: 0 0 auto;
   z-index: 4;
   filter: drop-shadow(0 15px 20px rgba(0, 0, 0, .23));
@@ -14,16 +15,27 @@
   overflow: visible;
 }
 
-/* Twinkle with opacity only: no repeated layout or size calculations. */
+.tree-photo {
+  transition: filter .35s ease;
+}
+
+.tree-garland-wire,
 .tree-light {
-  opacity: .68;
+  transition: opacity .25s ease;
+}
+
+/* The overlay bulbs twinkle independently from the photographic tree. */
+.tree-light {
+  opacity: .8;
   animation: tree-light-twinkle 2.9s ease-in-out infinite;
 }
 
-.tree-star {
-  opacity: .94;
-  transform-origin: 170px 34px;
-  animation: tree-star-shimmer 3.2s ease-in-out infinite;
+.tree-garland-wire {
+  opacity: .82;
+}
+
+.tree-garland-shadow {
+  opacity: .32;
 }
 
 @keyframes tree-light-twinkle {
@@ -31,139 +43,47 @@
   50% { opacity: 1; }
 }
 
-@keyframes tree-star-shimmer {
-  0%, 100% { opacity: .88; }
-  50% { opacity: 1; }
+/* Keep the existing single switch behavior: off by default, on when tapped. */
+.christmas-tree.lights-off .tree-photo {
+  filter: brightness(.76) saturate(.86);
+}
+
+.christmas-tree.lights-on .tree-photo {
+  filter: brightness(1.06) saturate(1.04) drop-shadow(0 0 10px rgba(255, 204, 112, .34));
+}
+
+.christmas-tree.lights-off .tree-light {
+  animation: none;
+  opacity: .08;
+  filter: none;
+}
+
+.christmas-tree.lights-off .tree-garland-wire {
+  opacity: .12;
+}
+
+.christmas-tree.lights-on .tree-light {
+  opacity: .82;
+}
+
+.christmas-tree.lights-on .tree-garland-wire {
+  opacity: .8;
 }
 
 @media (max-width: 768px) {
   .christmas-tree {
-    width: min(66vw, 310px);
-    height: min(49vh, 390px);
-    min-height: 250px;
+    width: min(72vw, 350px);
   }
 }
 
 @media (max-width: 480px) {
   .christmas-tree {
-    width: min(64vw, 270px);
-    height: min(44vh, 330px);
-    min-height: 225px;
+    width: min(68vw, 290px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tree-light,
-  .tree-star {
-    animation: none;
-  }
-}
-
-
-/* The single page light switch controls all tree lights together. */
-.tree-garland-wire,
-.tree-star-aura,
-.tree-star-core,
-.tree-light,
-.tree-star {
-  transition: opacity .25s ease;
-}
-
-.christmas-tree.lights-off .tree-light {
-  animation: none;
-  opacity: .12;
-  filter: none;
-}
-
-.christmas-tree.lights-off .tree-garland-wire {
-  opacity: .22;
-}
-
-.christmas-tree.lights-off .tree-star {
-  animation: none;
-  opacity: .32;
-  filter: none;
-}
-
-.christmas-tree.lights-off .tree-star-aura {
-  opacity: .1;
-}
-
-.christmas-tree.lights-off .tree-star-core {
-  opacity: .18;
-}
-
-
-/* Extra layered boughs and fine needle texture for a fuller, softer silhouette. */
-.tree-bough-detail,
-.tree-needle-detail {
-  pointer-events: none;
-}
-
-.tree-bough-detail {
-  filter: drop-shadow(0 1px 1px rgba(4, 35, 23, .2));
-}
-
-.tree-needle-detail {
-  opacity: .9;
-}
-
-.christmas-tree.lights-off .tree-bough-detail,
-.christmas-tree.lights-off .tree-needle-detail {
-  opacity: .78;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tree-bough-detail,
-  .tree-needle-detail {
-    animation: none;
-  }
-}
-
-
-/* Sculpted overlapping foliage tiers add depth without extra animation. */
-.tree-layered-boughs {
-  pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgba(3, 29, 19, .22));
-}
-
-.tree-layered-boughs path {
-  vector-effect: non-scaling-stroke;
-}
-
-.christmas-tree.lights-off .tree-layered-boughs {
-  filter: drop-shadow(0 2px 2px rgba(3, 29, 19, .2));
-}
-
-
-/* Fine evergreen needles, tiny garland beads and restrained snow highlights. */
-.tree-pine-needles,
-.tree-garland-beads,
-.tree-mini-snow {
-  pointer-events: none;
-}
-
-.tree-pine-needles {
-  opacity: .92;
-}
-
-.tree-garland-beads {
-  filter: drop-shadow(0 0 1.5px rgba(255, 220, 145, .35));
-}
-
-.christmas-tree.lights-off .tree-garland-beads {
-  opacity: .58;
-  filter: none;
-}
-
-.christmas-tree.lights-off .tree-mini-snow {
-  opacity: .68;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tree-pine-needles,
-  .tree-garland-beads,
-  .tree-mini-snow {
+  .tree-light {
     animation: none;
   }
 }
