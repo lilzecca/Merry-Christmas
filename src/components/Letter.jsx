@@ -2,8 +2,37 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Letter.css'
 
+const quizQuestions = [
+  {
+    question: 'zecca 把上次圣诞节 ccen 送的圣诞树放在哪里了？',
+    options: ['箱子里', '桌面上', '柜子上', '在学校'],
+    answer: '桌面上',
+  },
+  {
+    question: 'zecca 最喜欢捏 ccen 哪里？',
+    answer: '脸',
+    placeholder: '写下你的答案',
+  },
+  {
+    question: '此时此刻 zecca 在干什么？',
+    options: ['玩游戏', '在想你', '在发呆', '在学习'],
+    answer: '在想你',
+  },
+  {
+    question: '觉得 zecca 的颜值怎么样？',
+    options: ['有点帅', '非常帅', '特别帅', '超级无敌帅'],
+    answer: '特别帅',
+  },
+  {
+    question: '上一次圣诞节的时候，zecca 在哪里？',
+    answer: '学校',
+    placeholder: '在这里写下你的答案',
+  },
+]
+
 const Letter = () => {
   const [stage, setStage] = useState('closed')
+  const [questionIndex, setQuestionIndex] = useState(0)
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState('')
 
@@ -49,20 +78,37 @@ const Letter = () => {
           <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="letter-card quiz-card" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
               <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
-              <div className="letter-kicker">圣诞回忆小问答</div>
+              <div className="letter-kicker">圣诞回忆小问答 · {questionIndex + 1}/{quizQuestions.length}</div>
               <div className="quiz-icon">🎄</div>
-              <h2>先回答一个小问题</h2>
-              <p className="quiz-question">上一次圣诞节的时候，zecca 在哪里？</p>
+              <h2>答对所有问题，拆开这封信</h2>
+              <p className="quiz-question">{currentQuestion.question}</p>
               <form onSubmit={checkAnswer}>
-                <input
-                  value={answer}
-                  onChange={(event) => { setAnswer(event.target.value); setError('') }}
-                  placeholder="在这里写下你的答案"
-                  aria-label="问题答案"
-                  autoComplete="off"
-                />
+                {currentQuestion.options ? (
+                  <div className="quiz-options" role="group" aria-label="选择答案">
+                    {currentQuestion.options.map((option, index) => (
+                      <button
+                        key={option}
+                        type="button"
+                        className={`quiz-option ${answer === option ? 'selected' : ''}`}
+                        onClick={() => { setAnswer(option); setError('') }}
+                        aria-pressed={answer === option}
+                      >
+                        <span className="quiz-option-letter">{String.fromCharCode(65 + index)}</span>
+                        <span>{option}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <input
+                    value={answer}
+                    onChange={(event) => { setAnswer(event.target.value); setError('') }}
+                    placeholder={currentQuestion.placeholder}
+                    aria-label="问题答案"
+                    autoComplete="off"
+                  />
+                )}
                 {error && <p className="quiz-error" role="alert">{error}</p>}
-                <button className="letter-submit" type="submit">确认答案</button>
+                <button className="letter-submit" type="submit" disabled={!answer.trim()}>确认答案</button>
               </form>
               <p className="quiz-footnote">答对了，才能拆开这封信哦 ♡</p>
             </motion.div>
