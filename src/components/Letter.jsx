@@ -37,21 +37,43 @@ const Letter = () => {
   const [error, setError] = useState('')
 
   const handleEnvelopeClick = () => {
-    setStage(stage === 'quiz' ? 'closed' : 'quiz')
+    if (stage === 'quiz') {
+      setStage('closed')
+      return
+    }
+
+    setQuestionIndex(0)
+    setAnswer('')
+    setError('')
+    setStage('quiz')
   }
+
+  const currentQuestion = quizQuestions[questionIndex]
 
   const checkAnswer = (event) => {
     event.preventDefault()
-    if (answer.trim().replace(/\s/g, '') === '学校') {
-      setError('')
-      setStage('open')
+
+    const correctAnswer = currentQuestion.answer.trim().replace(/\\s/g, '')
+    const submittedAnswer = answer.trim().replace(/\\s/g, '')
+
+    if (submittedAnswer !== correctAnswer) {
+      setError('答案好像不太对哦，再想想我们的回忆？')
+      return
+    }
+
+    setError('')
+    setAnswer('')
+
+    if (questionIndex < quizQuestions.length - 1) {
+      setQuestionIndex(index => index + 1)
     } else {
-      setError('好像不太对哦，再想想我们上次圣诞节的回忆？')
+      setStage('open')
     }
   }
 
   const closeLetter = () => {
     setStage('closed')
+    setQuestionIndex(0)
     setAnswer('')
     setError('')
   }
