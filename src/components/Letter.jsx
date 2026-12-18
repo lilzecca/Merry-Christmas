@@ -2,20 +2,12 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Letter.css'
 
-// Christmas Eve release time: December 24, 2026 at 18:00 China Standard Time.
-const LETTER_UNLOCK_AT = new Date('2026-12-24T18:00:00+08:00').getTime()
-
 const Letter = () => {
   const [stage, setStage] = useState('closed')
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState('')
 
   const handleEnvelopeClick = () => {
-    if (Date.now() < LETTER_UNLOCK_AT) {
-      setStage('locked')
-      return
-    }
-
     setStage(stage === 'quiz' ? 'closed' : 'quiz')
   }
 
@@ -39,44 +31,20 @@ const Letter = () => {
     <div className="letter-widget">
       <motion.button
         type="button"
-        className="letter-envelope is-locked"
+        className="letter-envelope"
         onClick={handleEnvelopeClick}
         whileHover={{ y: -4, scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
-        aria-label="给 ccen 的圣诞信，平安夜开放"
+        aria-label="给 ccen 的圣诞信，点击开始回忆问答"
       >
         <span className="envelope-icon-wrap">
           <span className="envelope-icon">💌</span>
-          <span className="envelope-lock" aria-hidden="true">🔒</span>
         </span>
         <span className="envelope-label">给 ccen 的一封信</span>
-        <span className="envelope-hint">平安夜 18:00 开启这份心意</span>
+        <span className="envelope-hint">点击开启圣诞回忆小问答</span>
       </motion.button>
 
       <AnimatePresence>
-        {stage === 'locked' && (
-          <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.div
-              className="letter-card locked-card"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="locked-letter-title"
-              initial={{ y: 24, scale: 0.96 }}
-              animate={{ y: 0, scale: 1 }}
-              exit={{ y: 18, scale: 0.97 }}
-            >
-              <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
-              <div className="letter-kicker">一份圣诞小惊喜</div>
-              <div className="locked-icon">🔒</div>
-              <h2 id="locked-letter-title">先留一点期待吧</h2>
-              <p className="locked-message">平安夜才可以打开哦</p>
-              <div className="locked-divider"><span>✦</span></div>
-              <p className="locked-footnote">12月24日 18:00 后，再来拆开这份小小的心意吧 ♡</p>
-              <button className="letter-submit locked-confirm" onClick={closeLetter}>我会准时来的</button>
-            </motion.div>
-          </motion.div>
-        )}
-
         {stage === 'quiz' && (
           <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="letter-card quiz-card" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
