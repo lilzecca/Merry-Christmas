@@ -4,11 +4,11 @@ import './ChristmasTree.css'
 // The bulbs and garland overlay stay separate from the photo so the existing
 // lightsOn switch can still turn the decorative lighting on and off.
 const lights = [
-  [490, 244], [565, 266], [648, 278], [735, 266],
-  [424, 450], [510, 478], [605, 494], [700, 480], [790, 452],
-  [350, 655], [450, 682], [555, 704], [660, 704], [770, 676], [850, 645],
-  [280, 870], [385, 904], [510, 922], [640, 930], [770, 908], [895, 870],
-  [250, 1030], [370, 1054], [500, 1060], [630, 1060], [770, 1045], [900, 1025]
+  [565, 268], [650, 278], [735, 268],
+  [430, 454], [555, 494], [700, 480], [800, 448],
+  [350, 660], [510, 704], [675, 704], [850, 650],
+  [285, 870], [500, 930], [760, 910], [900, 870],
+  [375, 1050], [630, 1060], [850, 1040]
 ]
 
 const garlands = [
@@ -37,17 +37,43 @@ const ChristmasTree = ({ lightsOn = false }) => (
       aria-label="雪夜里装饰着红金挂饰与暖光灯带的圣诞树"
     >
       <defs>
-        <clipPath id="christmas-tree-photo-clip">
+        <clipPath id="christmas-tree-photo-clip" clipPathUnits="userSpaceOnUse">
           <path d={treeSilhouette} />
+          <path d="M 594 8 L 612 58 L 665 76 L 625 95 L 638 145 L 594 116 L 550 145 L 563 95 L 503 76 L 555 58 Z" />
         </clipPath>
-        <filter id="tree-bulb-glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <linearGradient id="tree-trunk-wood" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#3b241b" />
+          <stop offset="24%" stopColor="#80502e" />
+          <stop offset="52%" stopColor="#a96e3d" />
+          <stop offset="78%" stopColor="#704329" />
+          <stop offset="100%" stopColor="#352017" />
+        </linearGradient>
       </defs>
+
+      {/* The trunk sits behind the lowest branches and extends to the snowy ground. */}
+      <g className="tree-trunk" aria-hidden="true">
+        <path
+          d="M 548 1090 Q 607 1110 666 1090 L 683 1253 Q 607 1272 531 1253 Z"
+          fill="url(#tree-trunk-wood)"
+          stroke="#39251b"
+          strokeWidth="5"
+        />
+        <path d="M 566 1110 Q 555 1175 560 1254 M 593 1118 Q 588 1182 596 1261 M 630 1118 Q 638 1184 633 1261 M 655 1107 Q 668 1170 663 1254"
+          fill="none"
+          stroke="#3d261c"
+          strokeOpacity=".52"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+        <path d="M 578 1130 Q 574 1185 580 1245 M 646 1135 Q 650 1189 647 1245"
+          fill="none"
+          stroke="#d39a61"
+          strokeOpacity=".38"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </g>
+      <ellipse cx="607" cy="1257" rx="112" ry="15" fill="#e9f3f3" fillOpacity=".62" />
 
       <image
         className="tree-photo"
@@ -91,7 +117,6 @@ const ChristmasTree = ({ lightsOn = false }) => (
             cy={cy}
             r="5"
             fill="#fff0b5"
-            filter="url(#tree-bulb-glow)"
             style={{ animationDelay: (index % 5) * .24 + 's' }}
           />
         ))}
