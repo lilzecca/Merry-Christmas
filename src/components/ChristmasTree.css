@@ -92,3 +92,30 @@
 .christmas-tree.lights-off .tree-star-core {
   opacity: .18;
 }
+
+
+/* Extra layered boughs and fine needle texture for a fuller, softer silhouette. */
+.tree-bough-detail,
+.tree-needle-detail {
+  pointer-events: none;
+}
+
+.tree-bough-detail {
+  filter: drop-shadow(0 1px 1px rgba(4, 35, 23, .2));
+}
+
+.tree-needle-detail {
+  opacity: .9;
+}
+
+.christmas-tree.lights-off .tree-bough-detail,
+.christmas-tree.lights-off .tree-needle-detail {
+  opacity: .78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-bough-detail,
+  .tree-needle-detail {
+    animation: none;
+  }
+}
