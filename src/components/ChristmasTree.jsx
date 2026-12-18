@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
 import './ChristmasTree.css'
 
-// These small animated bulbs remain a separate layer so the existing
-// light switch still controls the tree lighting independently.
+// The bulbs and garland overlay stay separate from the photo so the existing
+// lightsOn switch can still turn the decorative lighting on and off.
 const lights = [
   [490, 244], [565, 266], [648, 278], [735, 266],
   [424, 450], [510, 478], [605, 494], [700, 480], [790, 452],
@@ -19,16 +19,9 @@ const garlands = [
   'M170 1034 C430 1110 772 1102 1050 1000'
 ]
 
-const treeSilhouette = `M592 8
-  L667 154 L700 170 L735 223 L774 273 L808 337 L848 397
-  L879 463 L912 520 L940 584 L969 646 L991 710 L1023 775
-  L1045 840 L1070 908 L1093 982 L1107 1045
-  Q1097 1084 1057 1085 L1007 1077 L954 1094 L874 1089
-  L795 1103 L714 1098 L636 1107 L560 1101 L481 1108
-  L400 1098 L323 1103 L248 1088 L185 1085
-  Q145 1080 136 1045 L154 982 L177 908 L203 840 L228 775
-  L256 710 L278 646 L306 584 L334 520 L365 463 L396 397
-  L436 337 L470 273 L507 223 L540 170 Z`
+// A traced tree-only silhouette keeps the uploaded moonlit scene's tree,
+// while removing the moon, cabin, sign, gift boxes and separate snowman.
+const treeSilhouette = "M 606 4 L 583 60 L 572 64 L 555 95 L 567 108 L 549 162 L 558 166 L 563 182 L 528 171 L 507 179 L 499 192 L 506 196 L 509 208 L 515 210 L 511 215 L 524 230 L 519 240 L 487 234 L 484 248 L 494 266 L 465 260 L 453 264 L 443 278 L 458 290 L 454 295 L 474 302 L 469 311 L 473 325 L 453 320 L 437 324 L 422 345 L 449 362 L 443 369 L 413 373 L 404 384 L 413 397 L 439 407 L 431 417 L 415 416 L 394 426 L 390 437 L 401 454 L 368 450 L 354 454 L 345 466 L 356 482 L 376 487 L 387 496 L 376 515 L 382 535 L 350 531 L 343 540 L 347 555 L 324 557 L 306 574 L 308 588 L 336 598 L 309 604 L 293 619 L 310 638 L 328 644 L 323 663 L 311 668 L 305 678 L 305 689 L 315 704 L 284 703 L 259 717 L 255 727 L 277 748 L 283 746 L 290 755 L 262 753 L 231 768 L 237 784 L 263 798 L 264 806 L 244 814 L 228 849 L 205 859 L 205 867 L 225 881 L 194 891 L 189 897 L 193 909 L 185 917 L 190 920 L 187 923 L 222 939 L 223 943 L 211 947 L 209 958 L 214 964 L 229 965 L 224 972 L 185 970 L 171 982 L 160 984 L 157 998 L 186 1013 L 196 1013 L 199 1030 L 164 1030 L 148 1044 L 160 1070 L 220 1090 L 500 1120 L 600 1125 L 700 1120 L 801 1109 L 900 1108 L 1040 1090 L 1060 1020 L 1031 1011 L 1054 994 L 1030 973 L 1039 962 L 1031 943 L 1020 932 L 1002 928 L 993 920 L 1020 914 L 1027 902 L 1008 889 L 986 884 L 977 865 L 979 859 L 997 855 L 999 847 L 969 826 L 968 818 L 991 806 L 992 796 L 972 780 L 948 775 L 955 758 L 936 745 L 924 744 L 927 734 L 955 727 L 963 715 L 941 696 L 917 690 L 933 679 L 933 671 L 897 656 L 902 633 L 888 612 L 893 607 L 903 608 L 903 603 L 917 595 L 902 566 L 864 565 L 869 535 L 849 518 L 856 517 L 860 509 L 868 510 L 865 504 L 880 499 L 872 481 L 864 476 L 830 474 L 844 458 L 839 451 L 807 452 L 809 439 L 800 429 L 808 424 L 809 415 L 803 407 L 818 404 L 825 390 L 809 374 L 784 368 L 799 359 L 797 355 L 805 353 L 806 347 L 797 339 L 773 339 L 772 319 L 751 307 L 764 299 L 765 288 L 759 283 L 734 281 L 732 262 L 722 248 L 735 239 L 738 223 L 729 219 L 708 227 L 706 212 L 700 207 L 674 207 L 692 190 L 694 180 L 684 172 L 656 174 L 656 163 L 665 161 L 647 105 L 664 94 L 646 64 L 631 59 Z"
 
 const ChristmasTree = ({ lightsOn = false }) => (
   <motion.div
@@ -39,7 +32,7 @@ const ChristmasTree = ({ lightsOn = false }) => (
   >
     <svg
       className="tree-art"
-      viewBox="0 0 1184 1296"
+      viewBox="0 0 1214 1295"
       role="img"
       aria-label="雪夜里装饰着红金挂饰与暖光灯带的圣诞树"
     >
@@ -61,15 +54,15 @@ const ChristmasTree = ({ lightsOn = false }) => (
         href="/月下雪夜的温馨圣诞树.jpg"
         x="0"
         y="0"
-        width="1184"
-        height="1296"
+        width="1214"
+        height="1295"
         preserveAspectRatio="none"
         clipPath="url(#christmas-tree-photo-clip)"
       />
 
       <g className="tree-light-overlay" clipPath="url(#christmas-tree-photo-clip)">
         {garlands.map((path, index) => (
-          <g key={`garland-${index}`}>
+          <g key={'garland-' + index}>
             <path
               className="tree-garland-wire tree-garland-shadow"
               d={path}
@@ -92,14 +85,14 @@ const ChristmasTree = ({ lightsOn = false }) => (
 
         {lights.map(([cx, cy], index) => (
           <circle
-            key={`tree-light-${index}`}
+            key={'tree-light-' + index}
             className="tree-light"
             cx={cx}
             cy={cy}
             r="5"
             fill="#fff0b5"
             filter="url(#tree-bulb-glow)"
-            style={{ animationDelay: `${(index % 5) * .24}s` }}
+            style={{ animationDelay: (index % 5) * .24 + 's' }}
           />
         ))}
       </g>
