@@ -63,7 +63,7 @@ function App() {
       >
         <div className="greeting-eyebrow">❄ 只为你准备的冬日惊喜 ❄</div>
         <h1 className="main-title">祝可爱漂亮的 ccen 圣诞快乐</h1>
-        <p className="subtitle">愿你被温柔环绕，愿每一个心愿都闪闪发光。</p>
+        <p className="subtitle">希望你可以天天开心，愿望成真！</p>
         <Countdown />
       </motion.header>
 
