@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Letter.css'
 
+// 2026-12-24 18:00 China Standard Time (UTC+8).
+const LETTER_UNLOCK_TIMESTAMP = Date.UTC(2026, 11, 24, 10, 0, 0)
+
 const quizQuestions = [
   {
     question: 'zecca 把上次圣诞节 ccen 送的圣诞树放在哪里了？',
@@ -37,8 +40,13 @@ const Letter = () => {
   const [error, setError] = useState('')
 
   const handleEnvelopeClick = () => {
-    if (stage === 'quiz') {
+    if (stage === 'quiz' || stage === 'locked') {
       setStage('closed')
+      return
+    }
+
+    if (Date.now() < LETTER_UNLOCK_TIMESTAMP) {
+      setStage('locked')
       return
     }
 
@@ -78,6 +86,8 @@ const Letter = () => {
     setError('')
   }
 
+  const isTimeLocked = Date.now() < LETTER_UNLOCK_TIMESTAMP
+
   return (
     <div className="letter-widget">
       <motion.button
@@ -90,12 +100,28 @@ const Letter = () => {
       >
         <span className="envelope-icon-wrap">
           <span className="envelope-icon">💌</span>
+          {isTimeLocked && <span className="envelope-lock">🔒</span>}
         </span>
         <span className="envelope-label">给 ccen 的一封信</span>
-        <span className="envelope-hint">点击开启圣诞回忆小问答</span>
+        <span className="envelope-hint">{isTimeLocked ? '平安夜 18:00 才可以打开' : '点击开启圣诞回忆小问答'}</span>
       </motion.button>
 
       <AnimatePresence>
+        {stage === 'locked' && (
+          <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div className="letter-card locked-card" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
+              <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
+              <div className="letter-kicker">圣诞惊喜暂未开启</div>
+              <div className="locked-icon">🔒</div>
+              <h2>再等一等吧</h2>
+              <p className="locked-message">平安夜才可以打开哦</p>
+              <div className="locked-divider">✦</div>
+              <p className="locked-footnote">这封信将在 2026 年 12 月 24 日 18:00（北京时间）解锁。<br />到时再来开启这份圣诞回忆吧。</p>
+              <button className="letter-submit locked-confirm" onClick={closeLetter}>我知道啦</button>
+            </motion.div>
+          </motion.div>
+        )}
+
         {stage === 'quiz' && (
           <motion.div className="letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="letter-card quiz-card" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 18, scale: 0.97 }}>
