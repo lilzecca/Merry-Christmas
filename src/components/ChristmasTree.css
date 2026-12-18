@@ -5,7 +5,8 @@
   height: auto;
   flex: 0 0 auto;
   z-index: 4;
-  filter: drop-shadow(0 15px 20px rgba(0, 0, 0, .23));
+  /* One subtle shadow on the whole cutout, not on every light point. */
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .18));
 }
 
 .tree-art {
@@ -16,46 +17,50 @@
 }
 
 .tree-photo {
-  transition: filter .35s ease;
+  image-rendering: auto;
+  transition: filter .22s ease;
 }
 
-.tree-garland-wire,
-.tree-light {
-  transition: opacity .25s ease;
+.tree-trunk {
+  pointer-events: none;
 }
 
-/* The overlay bulbs twinkle independently from the photographic tree. */
+.tree-light-overlay {
+  pointer-events: none;
+}
+
+/* Keep the lighting animation lightweight: opacity only, with no blur filters. */
 .tree-light {
-  opacity: .8;
-  animation: tree-light-twinkle 2.9s ease-in-out infinite;
+  opacity: .78;
+  animation: tree-light-twinkle 3.2s ease-in-out infinite;
 }
 
 .tree-garland-wire {
-  opacity: .82;
+  opacity: .8;
+  transition: opacity .22s ease;
 }
 
 .tree-garland-shadow {
-  opacity: .32;
+  opacity: .28;
 }
 
 @keyframes tree-light-twinkle {
-  0%, 100% { opacity: .58; }
+  0%, 100% { opacity: .62; }
   50% { opacity: 1; }
 }
 
-/* Keep the existing single switch behavior: off by default, on when tapped. */
+/* Preserve the existing light switch: the tree starts with its lights off. */
 .christmas-tree.lights-off .tree-photo {
   filter: brightness(.76) saturate(.86);
 }
 
 .christmas-tree.lights-on .tree-photo {
-  filter: brightness(1.06) saturate(1.04) drop-shadow(0 0 10px rgba(255, 204, 112, .34));
+  filter: brightness(1.04) saturate(1.02);
 }
 
 .christmas-tree.lights-off .tree-light {
   animation: none;
   opacity: .08;
-  filter: none;
 }
 
 .christmas-tree.lights-off .tree-garland-wire {
@@ -85,5 +90,9 @@
 @media (prefers-reduced-motion: reduce) {
   .tree-light {
     animation: none;
+  }
+
+  .tree-photo {
+    transition: none;
   }
 }
