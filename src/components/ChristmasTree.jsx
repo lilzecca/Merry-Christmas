@@ -57,11 +57,6 @@ const ChristmasTree = ({ lightsOn = false }) => (
           <stop offset="72%" stopColor="#ffe08b" />
           <stop offset="100%" stopColor="#a96a18" />
         </linearGradient>
-        <linearGradient id="tree-star-inner" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fffde9" />
-          <stop offset="55%" stopColor="#ffe8a0" />
-          <stop offset="100%" stopColor="#d99a31" />
-        </linearGradient>
         <linearGradient id="tree-trunk-wood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#3b241b" />
           <stop offset="24%" stopColor="#80502e" />
