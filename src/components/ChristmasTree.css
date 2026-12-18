@@ -16,9 +16,14 @@
   overflow: visible;
 }
 
-.tree-photo {
+.tree-photo,
+.tree-star-photo {
   image-rendering: auto;
   transition: filter .22s ease;
+}
+
+.tree-star-photo {
+  pointer-events: none;
 }
 
 .tree-trunk {
@@ -50,11 +55,13 @@
 }
 
 /* Preserve the existing light switch: the tree starts with its lights off. */
-.christmas-tree.lights-off .tree-photo {
+.christmas-tree.lights-off .tree-photo,
+.christmas-tree.lights-off .tree-star-photo {
   filter: brightness(.76) saturate(.86);
 }
 
-.christmas-tree.lights-on .tree-photo {
+.christmas-tree.lights-on .tree-photo,
+.christmas-tree.lights-on .tree-star-photo {
   filter: brightness(1.04) saturate(1.02);
 }
 
@@ -92,7 +99,8 @@
     animation: none;
   }
 
-  .tree-photo {
+  .tree-photo,
+  .tree-star-photo {
     transition: none;
   }
 }
