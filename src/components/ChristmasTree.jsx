@@ -120,6 +120,59 @@ const ChristmasTree = ({ lightsOn = false }) => (
         clipPath="url(#christmas-tree-photo-clip)"
       />
 
+      {/* A short warm-white light strand runs from the star into the upper branches. */}
+      <g className="tree-star-bridge" aria-hidden="true">
+        <path
+          className="tree-star-bridge-wire-shadow"
+          d="M 606 126 C 593 138 619 149 606 162 C 593 175 618 186 606 204"
+          fill="none"
+          stroke="#553d24"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path
+          className="tree-star-bridge-wire"
+          d="M 606 126 C 593 138 619 149 606 162 C 593 175 618 186 606 204"
+          fill="none"
+          stroke="#e2b85e"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+        <path
+          className="tree-star-bridge-wire-highlight"
+          d="M 606 128 C 596 139 616 150 606 162 C 596 174 615 187 606 202"
+          fill="none"
+          stroke="#fff0b8"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+        {[
+          [601, 133], [611, 147], [606, 162], [601, 177], [609, 191]
+        ].map(([cx, cy], index) => (
+          <g key={'star-bridge-bulb-' + index}>
+            <circle
+              className="tree-star-bridge-bulb-aura"
+              cx={cx}
+              cy={cy}
+              r="6.5"
+            />
+            <circle
+              className="tree-star-bridge-bulb"
+              cx={cx}
+              cy={cy}
+              r="3.1"
+            />
+            <circle
+              cx={cx - 1}
+              cy={cy - 1}
+              r="1"
+              fill="#fffef0"
+              opacity=".9"
+            />
+          </g>
+        ))}
+      </g>
+
       <g className="tree-star-finial" aria-hidden="true" transform="translate(0 4)">
         <circle className="tree-star-halo" cx="606" cy="82" r="92" fill="url(#tree-star-halo-gradient)" />
         <path
