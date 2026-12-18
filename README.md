@@ -5,8 +5,6 @@ A personalized Christmas and New Year greeting website created by zecca for ccen
 ## ✨ Features
 
 - **Animated Christmas Tree** - Twinkling lights and festive ornaments
-- **Cute Elves** - Waving and bouncing with smooth animations
-- **Santa Claus** - Floating and waving with "Ho Ho Ho!"
 - **Dynamic Snowfall** - Toggle between heavy and light snow
 - **Background Music** - Christmas music with play/pause controls
 - **Sound Effects** - Interactive bell and chime sounds
