@@ -41,6 +41,16 @@ const ChristmasTree = ({ lightsOn = true }) => (
           <stop offset="0%" stopColor="#4c9468" stopOpacity=".72" />
           <stop offset="100%" stopColor="#0a3a2b" stopOpacity=".12" />
         </linearGradient>
+        <linearGradient id="boughFace" x1="0" y1="0" x2="0.9" y2="1">
+          <stop offset="0%" stopColor="#43845b" />
+          <stop offset="52%" stopColor="#236744" />
+          <stop offset="100%" stopColor="#104531" />
+        </linearGradient>
+        <linearGradient id="boughEdge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#8ebc8d" stopOpacity=".82" />
+          <stop offset="48%" stopColor="#d0e0ad" stopOpacity=".7" />
+          <stop offset="100%" stopColor="#527f59" stopOpacity=".7" />
+        </linearGradient>
         <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#4b3025" />
           <stop offset="50%" stopColor="#95623e" />
@@ -89,6 +99,11 @@ const ChristmasTree = ({ lightsOn = true }) => (
       <path d="M146 370 H194 V451 H146 Z" fill="url(#wood)" />
       <path d="M170 26 C157 55 147 77 135 101 H157 C139 126 122 151 105 177 H135 C110 209 82 246 55 283 H137 V390 H203 V283 H285 C258 246 230 209 205 177 H235 C218 151 201 126 183 101 H205 C193 77 183 55 170 26Z" fill="url(#pineGreen)" filter="url(#softGlow)" />
 
+      <g className="tree-layered-boughs">
+        <path d="M170 37 C158 60 149 78 130 98 C140 95 150 98 158 105 C145 109 132 119 119 135 C135 129 148 134 157 142 C138 151 119 165 94 190 C116 181 132 187 142 197 C119 215 98 238 65 272 C96 256 119 264 132 276 C113 291 91 307 49 327 C89 320 124 328 148 337 L192 337 C216 328 251 320 291 327 C249 307 227 291 208 276 C221 264 244 256 275 272 C242 238 221 215 198 197 C208 187 224 181 246 190 C221 165 202 151 183 142 C192 134 205 129 221 135 C208 119 195 109 182 105 C190 98 200 95 210 98 C191 78 182 60 170 37Z" fill="url(#boughFace)" stroke="#0b4933" strokeOpacity=".5" strokeWidth="2.2" />
+        <path d="M130 98 C145 104 157 108 170 108 C183 108 195 104 210 98 M119 135 C139 145 154 149 170 149 C186 149 201 145 221 135 M94 190 C122 202 146 207 170 207 C194 207 218 202 246 190 M65 272 C103 286 139 292 170 292 C201 292 237 286 275 272 M49 327 C91 341 131 347 170 347 C209 347 249 341 291 327" fill="none" stroke="url(#boughEdge)" strokeWidth="3.2" strokeLinecap="round" opacity=".78" />
+        <path d="M139 113 C151 124 160 127 170 127 C180 127 189 124 201 113 M121 158 C142 171 157 175 170 175 C183 175 198 171 219 158 M94 220 C124 235 150 240 170 240 C190 240 216 235 246 220 M77 292 C112 306 145 311 170 311 C195 311 228 306 263 292" fill="none" stroke="#0a392a" strokeOpacity=".42" strokeWidth="5" strokeLinecap="round" />
+      </g>
       <g className="tree-bough-detail" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M170 67 C158 82 148 91 126 105 M170 67 C182 82 192 91 214 105" stroke="#75a982" strokeOpacity=".52" strokeWidth="3" />
         <path d="M145 116 C132 135 116 151 91 177 M195 116 C208 135 224 151 249 177" stroke="#6fa17b" strokeOpacity=".58" strokeWidth="4" />
