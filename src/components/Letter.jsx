@@ -103,7 +103,7 @@ const Letter = () => {
           {isTimeLocked && <span className="envelope-lock">🔒</span>}
         </span>
         <span className="envelope-label">给 ccen 的一封信</span>
-        <span className="envelope-hint">{isTimeLocked ? '平安夜 18:00 才可以打开' : '点击开启圣诞回忆小问答'}</span>
+        <span className="envelope-hint">{isTimeLocked ? '平安夜 18:00 才可以打开哦' : '点击开启圣诞回忆小问答'}</span>
       </motion.button>
 
       <AnimatePresence>
@@ -113,11 +113,11 @@ const Letter = () => {
               <button className="letter-close" onClick={closeLetter} aria-label="关闭">×</button>
               <div className="letter-kicker">圣诞惊喜暂未开启</div>
               <div className="locked-icon">🔒</div>
-              <h2>再等一等吧</h2>
-              <p className="locked-message">平安夜才可以打开哦</p>
+              <h2>不可以着急哦先期待一下吧</h2>
+              <p className="locked-message">平安夜才可以打开呢</p>
               <div className="locked-divider">✦</div>
-              <p className="locked-footnote">这封信将在 2026 年 12 月 24 日 18:00（北京时间）解锁。<br />到时再来开启这份圣诞回忆吧。</p>
-              <button className="letter-submit locked-confirm" onClick={closeLetter}>我知道啦</button>
+              <p className="locked-footnote">这封信将在 2026 年 12 月 24 日 18:00平安夜解锁。<br />到时再来开启这份小小的心意吧（差点消失的信）。</p>
+              <button className="letter-submit locked-confirm" onClick={closeLetter}>我会准时回来的！</button>
             </motion.div>
           </motion.div>
         )}
