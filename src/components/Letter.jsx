@@ -53,8 +53,8 @@ const Letter = () => {
   const checkAnswer = (event) => {
     event.preventDefault()
 
-    const correctAnswer = currentQuestion.answer.trim().replace(/\\s/g, '')
-    const submittedAnswer = answer.trim().replace(/\\s/g, '')
+    const correctAnswer = currentQuestion.answer.trim()
+    const submittedAnswer = answer.trim()
 
     if (submittedAnswer !== correctAnswer) {
       setError('答案好像不太对哦，再想想我们的回忆？')
