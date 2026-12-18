@@ -1,7 +1,7 @@
 .christmas-tree {
   position: relative;
   width: clamp(230px, 32vw, 420px);
-  aspect-ratio: 1184 / 1296;
+  aspect-ratio: 1214 / 1295;
   height: auto;
   flex: 0 0 auto;
   z-index: 4;
