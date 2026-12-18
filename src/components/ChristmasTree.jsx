@@ -41,20 +41,21 @@ const ChristmasTree = ({ lightsOn = false }) => (
           <path d={treeSilhouette} />
         </clipPath>
         <radialGradient id="tree-star-halo">
-          <stop offset="0%" stopColor="#ffe9a9" stopOpacity=".68" />
-          <stop offset="52%" stopColor="#ffd66f" stopOpacity=".24" />
+          <stop offset="0%" stopColor="#ffe7a0" stopOpacity=".34" />
+          <stop offset="48%" stopColor="#ffd66f" stopOpacity=".13" />
           <stop offset="100%" stopColor="#ffd66f" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="tree-star-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff8d5" />
-          <stop offset="26%" stopColor="#f9d779" />
-          <stop offset="58%" stopColor="#d99d32" />
-          <stop offset="82%" stopColor="#fff0ad" />
-          <stop offset="100%" stopColor="#ba7b20" />
+          <stop offset="0%" stopColor="#fff8d9" />
+          <stop offset="20%" stopColor="#f3c85d" />
+          <stop offset="48%" stopColor="#b97720" />
+          <stop offset="72%" stopColor="#ffe08b" />
+          <stop offset="100%" stopColor="#a96a18" />
         </linearGradient>
         <linearGradient id="tree-star-inner" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fffbe5" />
-          <stop offset="100%" stopColor="#f4cf70" />
+          <stop offset="0%" stopColor="#fffde9" />
+          <stop offset="55%" stopColor="#ffe8a0" />
+          <stop offset="100%" stopColor="#d99a31" />
         </linearGradient>
         <linearGradient id="tree-trunk-wood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#3b241b" />
@@ -102,46 +103,46 @@ const ChristmasTree = ({ lightsOn = false }) => (
       />
 
       <g className="tree-star-finial" aria-hidden="true">
-        <circle cx="594" cy="82" r="105" fill="url(#tree-star-halo)" />
+        <circle cx="588" cy="82" r="88" fill="url(#tree-star-halo)" />
         <path
           className="tree-star-outline"
-          d="M 594 12 L 615 58 L 668 76 L 625 100 L 638 157 L 594 125 L 550 157 L 563 100 L 507 76 L 573 58 Z"
+          d="M 588 12 L 608 58 L 668 76 L 620 100 L 636 157 L 588 125 L 540 157 L 556 100 L 508 76 L 568 58 Z"
           fill="url(#tree-star-gold)"
-          stroke="#fff3bf"
+          stroke="#fff5ca"
           strokeWidth="4"
           strokeLinejoin="round"
         />
         <path
-          d="M 594 27 L 609 64 L 649 77 L 619 98 L 628 140 L 594 116 L 560 140 L 569 98 L 539 77 L 579 64 Z"
+          d="M 588 27 L 603 64 L 649 77 L 616 98 L 628 140 L 588 116 L 548 140 L 560 98 L 527 77 L 573 64 Z"
           fill="none"
-          stroke="#fff8d8"
-          strokeWidth="2.4"
+          stroke="#fff7d7"
+          strokeWidth="2.8"
           strokeLinejoin="round"
-          opacity=".92"
+          opacity=".96"
         />
         <path
-          d="M 594 13 L 594 84 L 668 76
-             M 594 84 L 638 157
-             M 594 84 L 507 76
-             M 594 84 L 550 157
-             M 594 84 L 594 125
-             M 573 58 L 594 84 L 615 58
-             M 563 100 L 594 84 L 625 100"
+          d="M 588 13 L 588 84 L 668 76
+             M 588 84 L 636 157
+             M 588 84 L 508 76
+             M 588 84 L 540 157
+             M 588 84 L 588 125
+             M 568 58 L 588 84 L 608 58
+             M 556 100 L 588 84 L 620 100"
           fill="none"
-          stroke="#fff9df"
+          stroke="#fffbe6"
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity=".92"
+          opacity=".96"
         />
         <path
-          d="M 594 65 L 603 82 L 594 101 L 585 82 Z"
+          d="M 588 63 L 601 83 L 588 105 L 575 83 Z"
           fill="url(#tree-star-inner)"
-          stroke="#fffbe6"
-          strokeWidth="1.4"
+          stroke="#fffef0"
+          strokeWidth="1.6"
         />
-        <circle cx="594" cy="83" r="3.2" fill="#fffef0" />
-        <path d="M 594 151 L 594 169" stroke="#dca746" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="588" cy="84" r="3.6" fill="#fffef4" />
+        <path d="M 588 151 L 588 169" stroke="#dca746" strokeWidth="3" strokeLinecap="round" />
       </g>
 
       <g className="tree-light-overlay" clipPath="url(#christmas-tree-photo-clip)">
