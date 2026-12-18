@@ -89,6 +89,17 @@ const ChristmasTree = ({ lightsOn = true }) => (
       <path d="M146 370 H194 V451 H146 Z" fill="url(#wood)" />
       <path d="M170 26 C157 55 147 77 135 101 H157 C139 126 122 151 105 177 H135 C110 209 82 246 55 283 H137 V390 H203 V283 H285 C258 246 230 209 205 177 H235 C218 151 201 126 183 101 H205 C193 77 183 55 170 26Z" fill="url(#pineGreen)" filter="url(#softGlow)" />
 
+      <g className="tree-bough-detail" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M170 67 C158 82 148 91 126 105 M170 67 C182 82 192 91 214 105" stroke="#75a982" strokeOpacity=".52" strokeWidth="3" />
+        <path d="M145 116 C132 135 116 151 91 177 M195 116 C208 135 224 151 249 177" stroke="#6fa17b" strokeOpacity=".58" strokeWidth="4" />
+        <path d="M126 190 C106 214 82 239 43 282 M214 190 C234 214 258 239 297 282" stroke="#5e946e" strokeOpacity=".55" strokeWidth="5" />
+        <path d="M151 125 l-17 8 M145 139 l-20 10 M189 125 l17 8 M195 139 l20 10 M119 201 l-23 9 M111 218 l-24 12 M221 201 l23 9 M229 218 l24 12 M91 291 l-23 8 M105 307 l-24 12 M249 291 l23 8 M235 307 l24 12" stroke="#8db894" strokeOpacity=".48" strokeWidth="2.2" />
+        <path d="M170 84 V368" stroke="#8db894" strokeOpacity=".13" strokeWidth="2" />
+      </g>
+      <g className="tree-needle-detail" fill="none" strokeLinecap="round">
+        <path d="M157 93 l-10 5 M183 93 l10 5 M135 151 l-13 7 M205 151 l13 7 M111 239 l-17 8 M229 239 l17 8 M84 320 l-18 8 M256 320 l18 8" stroke="#a5c5a0" strokeOpacity=".38" strokeWidth="1.5" />
+        <path d="M164 111 l-7 6 M176 111 l7 6 M145 177 l-9 7 M195 177 l9 7 M121 270 l-12 8 M219 270 l12 8 M104 345 l-13 7 M236 345 l13 7" stroke="#0b382a" strokeOpacity=".42" strokeWidth="2" />
+      </g>
       <path d="M135 101 H205 M105 177 H235 M55 283 H285" stroke="#6ba77a" strokeOpacity=".6" strokeWidth="3" />
       <path d="M136 101 C151 110 188 110 204 101 M105 177 C127 188 212 188 235 177 M55 283 C90 298 250 298 285 283" stroke="#d8edf0" strokeOpacity=".84" strokeWidth="6" fill="none" strokeLinecap="round" />
       <path d="M136 101 C151 110 188 110 204 101 M105 177 C127 188 212 188 235 177 M55 283 C90 298 250 298 285 283" stroke="#fff" strokeOpacity=".55" strokeWidth="2" fill="none" strokeLinecap="round" />
