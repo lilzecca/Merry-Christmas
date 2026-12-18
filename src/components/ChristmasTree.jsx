@@ -21,7 +21,7 @@ const garlands = [
 
 // A traced tree-only silhouette keeps the uploaded moonlit scene's tree,
 // while removing the moon, cabin, sign, gift boxes and separate snowman.
-const treeSilhouette = "M 606 4 L 583 60 L 572 64 L 555 95 L 567 108 L 549 162 L 558 166 L 563 182 L 528 171 L 507 179 L 499 192 L 506 196 L 509 208 L 515 210 L 511 215 L 524 230 L 519 240 L 487 234 L 484 248 L 494 266 L 465 260 L 453 264 L 443 278 L 458 290 L 454 295 L 474 302 L 469 311 L 473 325 L 453 320 L 437 324 L 422 345 L 449 362 L 443 369 L 413 373 L 404 384 L 413 397 L 439 407 L 431 417 L 415 416 L 394 426 L 390 437 L 401 454 L 368 450 L 354 454 L 345 466 L 356 482 L 376 487 L 387 496 L 376 515 L 382 535 L 350 531 L 343 540 L 347 555 L 324 557 L 306 574 L 308 588 L 336 598 L 309 604 L 293 619 L 310 638 L 328 644 L 323 663 L 311 668 L 305 678 L 305 689 L 315 704 L 284 703 L 259 717 L 255 727 L 277 748 L 283 746 L 290 755 L 262 753 L 231 768 L 237 784 L 263 798 L 264 806 L 244 814 L 228 849 L 205 859 L 205 867 L 225 881 L 194 891 L 189 897 L 193 909 L 185 917 L 190 920 L 187 923 L 222 939 L 223 943 L 211 947 L 209 958 L 214 964 L 229 965 L 224 972 L 185 970 L 171 982 L 160 984 L 157 998 L 186 1013 L 196 1013 L 199 1030 L 164 1030 L 148 1044 L 160 1070 L 220 1090 L 500 1120 L 600 1125 L 700 1120 L 801 1109 L 900 1108 L 1040 1090 L 1060 1020 L 1031 1011 L 1054 994 L 1030 973 L 1039 962 L 1031 943 L 1020 932 L 1002 928 L 993 920 L 1020 914 L 1027 902 L 1008 889 L 986 884 L 977 865 L 979 859 L 997 855 L 999 847 L 969 826 L 968 818 L 991 806 L 992 796 L 972 780 L 948 775 L 955 758 L 936 745 L 924 744 L 927 734 L 955 727 L 963 715 L 941 696 L 917 690 L 933 679 L 933 671 L 897 656 L 902 633 L 888 612 L 893 607 L 903 608 L 903 603 L 917 595 L 902 566 L 864 565 L 869 535 L 849 518 L 856 517 L 860 509 L 868 510 L 865 504 L 880 499 L 872 481 L 864 476 L 830 474 L 844 458 L 839 451 L 807 452 L 809 439 L 800 429 L 808 424 L 809 415 L 803 407 L 818 404 L 825 390 L 809 374 L 784 368 L 799 359 L 797 355 L 805 353 L 806 347 L 797 339 L 773 339 L 772 319 L 751 307 L 764 299 L 765 288 L 759 283 L 734 281 L 732 262 L 722 248 L 735 239 L 738 223 L 729 219 L 708 227 L 706 212 L 700 207 L 674 207 L 692 190 L 694 180 L 684 172 L 656 174 L 656 163 L 665 161 L 647 105 L 664 94 L 646 64 L 631 59 Z"
+const treeSilhouette = "M 549 162 L 558 166 L 563 182 L 528 171 L 507 179 L 499 192 L 506 196 L 509 208 L 515 210 L 511 215 L 524 230 L 519 240 L 487 234 L 484 248 L 494 266 L 465 260 L 453 264 L 443 278 L 458 290 L 454 295 L 474 302 L 469 311 L 473 325 L 453 320 L 437 324 L 422 345 L 449 362 L 443 369 L 413 373 L 404 384 L 413 397 L 439 407 L 431 417 L 415 416 L 394 426 L 390 437 L 401 454 L 368 450 L 354 454 L 345 466 L 356 482 L 376 487 L 387 496 L 376 515 L 382 535 L 350 531 L 343 540 L 347 555 L 324 557 L 306 574 L 308 588 L 336 598 L 309 604 L 293 619 L 310 638 L 328 644 L 323 663 L 311 668 L 305 678 L 305 689 L 315 704 L 284 703 L 259 717 L 255 727 L 277 748 L 283 746 L 290 755 L 262 753 L 231 768 L 237 784 L 263 798 L 264 806 L 244 814 L 228 849 L 205 859 L 205 867 L 225 881 L 194 891 L 189 897 L 193 909 L 185 917 L 190 920 L 187 923 L 222 939 L 223 943 L 211 947 L 209 958 L 214 964 L 229 965 L 224 972 L 185 970 L 171 982 L 160 984 L 157 998 L 186 1013 L 196 1013 L 199 1030 L 164 1030 L 148 1044 L 160 1070 L 220 1090 L 500 1120 L 600 1125 L 700 1120 L 801 1109 L 900 1108 L 1040 1090 L 1060 1020 L 1031 1011 L 1054 994 L 1030 973 L 1039 962 L 1031 943 L 1020 932 L 1002 928 L 993 920 L 1020 914 L 1027 902 L 1008 889 L 986 884 L 977 865 L 979 859 L 997 855 L 999 847 L 969 826 L 968 818 L 991 806 L 992 796 L 972 780 L 948 775 L 955 758 L 936 745 L 924 744 L 927 734 L 955 727 L 963 715 L 941 696 L 917 690 L 933 679 L 933 671 L 897 656 L 902 633 L 888 612 L 893 607 L 903 608 L 903 603 L 917 595 L 902 566 L 864 565 L 869 535 L 849 518 L 856 517 L 860 509 L 868 510 L 865 504 L 880 499 L 872 481 L 864 476 L 830 474 L 844 458 L 839 451 L 807 452 L 809 439 L 800 429 L 808 424 L 809 415 L 803 407 L 818 404 L 825 390 L 809 374 L 784 368 L 799 359 L 797 355 L 805 353 L 806 347 L 797 339 L 773 339 L 772 319 L 751 307 L 764 299 L 765 288 L 759 283 L 734 281 L 732 262 L 722 248 L 735 239 L 738 223 L 729 219 L 708 227 L 706 212 L 700 207 L 674 207 L 692 190 L 694 180 L 684 172 L 656 174 Q 603 148 549 162 Z"
 
 const ChristmasTree = ({ lightsOn = false }) => (
   <motion.div
@@ -40,10 +40,22 @@ const ChristmasTree = ({ lightsOn = false }) => (
         <clipPath id="christmas-tree-photo-clip" clipPathUnits="userSpaceOnUse">
           <path d={treeSilhouette} />
         </clipPath>
-        {/* Keep the topper on its own independent mask so branch edges cannot clip it. */}
-        <clipPath id="tree-star-photo-clip" clipPathUnits="userSpaceOnUse">
-          <path d="M 594 2 L 617 58 L 683 75 L 628 99 L 643 158 L 594 121 L 545 158 L 560 99 L 505 75 L 571 58 Z" />
-        </clipPath>
+        <radialGradient id="tree-star-halo">
+          <stop offset="0%" stopColor="#ffe9a9" stopOpacity=".68" />
+          <stop offset="52%" stopColor="#ffd66f" stopOpacity=".24" />
+          <stop offset="100%" stopColor="#ffd66f" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="tree-star-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fff8d5" />
+          <stop offset="26%" stopColor="#f9d779" />
+          <stop offset="58%" stopColor="#d99d32" />
+          <stop offset="82%" stopColor="#fff0ad" />
+          <stop offset="100%" stopColor="#ba7b20" />
+        </linearGradient>
+        <linearGradient id="tree-star-inner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fffbe5" />
+          <stop offset="100%" stopColor="#f4cf70" />
+        </linearGradient>
         <linearGradient id="tree-trunk-wood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#3b241b" />
           <stop offset="24%" stopColor="#80502e" />
@@ -89,17 +101,48 @@ const ChristmasTree = ({ lightsOn = false }) => (
         clipPath="url(#christmas-tree-photo-clip)"
       />
 
-      {/* Reuse the same cached source image, but clip the star independently. */}
-      <image
-        className="tree-star-photo"
-        href="/月下雪夜的温馨圣诞树.jpg"
-        x="0"
-        y="0"
-        width="1214"
-        height="1295"
-        preserveAspectRatio="none"
-        clipPath="url(#tree-star-photo-clip)"
-      />
+      <g className="tree-star-finial" aria-hidden="true">
+        <circle cx="594" cy="82" r="105" fill="url(#tree-star-halo)" />
+        <path
+          className="tree-star-outline"
+          d="M 594 12 L 615 58 L 668 76 L 625 100 L 638 157 L 594 125 L 550 157 L 563 100 L 507 76 L 573 58 Z"
+          fill="url(#tree-star-gold)"
+          stroke="#fff3bf"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 594 27 L 609 64 L 649 77 L 619 98 L 628 140 L 594 116 L 560 140 L 569 98 L 539 77 L 579 64 Z"
+          fill="none"
+          stroke="#fff8d8"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+          opacity=".92"
+        />
+        <path
+          d="M 594 13 L 594 84 L 668 76
+             M 594 84 L 638 157
+             M 594 84 L 507 76
+             M 594 84 L 550 157
+             M 594 84 L 594 125
+             M 573 58 L 594 84 L 615 58
+             M 563 100 L 594 84 L 625 100"
+          fill="none"
+          stroke="#fff9df"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity=".92"
+        />
+        <path
+          d="M 594 65 L 603 82 L 594 101 L 585 82 Z"
+          fill="url(#tree-star-inner)"
+          stroke="#fffbe6"
+          strokeWidth="1.4"
+        />
+        <circle cx="594" cy="83" r="3.2" fill="#fffef0" />
+        <path d="M 594 151 L 594 169" stroke="#dca746" strokeWidth="3" strokeLinecap="round" />
+      </g>
 
       <g className="tree-light-overlay" clipPath="url(#christmas-tree-photo-clip)">
         {garlands.map((path, index) => (
