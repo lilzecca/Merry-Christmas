@@ -134,3 +134,36 @@
 .christmas-tree.lights-off .tree-layered-boughs {
   filter: drop-shadow(0 2px 2px rgba(3, 29, 19, .2));
 }
+
+
+/* Fine evergreen needles, tiny garland beads and restrained snow highlights. */
+.tree-pine-needles,
+.tree-garland-beads,
+.tree-mini-snow {
+  pointer-events: none;
+}
+
+.tree-pine-needles {
+  opacity: .92;
+}
+
+.tree-garland-beads {
+  filter: drop-shadow(0 0 1.5px rgba(255, 220, 145, .35));
+}
+
+.christmas-tree.lights-off .tree-garland-beads {
+  opacity: .58;
+  filter: none;
+}
+
+.christmas-tree.lights-off .tree-mini-snow {
+  opacity: .68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-pine-needles,
+  .tree-garland-beads,
+  .tree-mini-snow {
+    animation: none;
+  }
+}
