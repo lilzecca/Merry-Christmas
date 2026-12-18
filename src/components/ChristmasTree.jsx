@@ -39,7 +39,10 @@ const ChristmasTree = ({ lightsOn = false }) => (
       <defs>
         <clipPath id="christmas-tree-photo-clip" clipPathUnits="userSpaceOnUse">
           <path d={treeSilhouette} />
-          <path d="M 594 8 L 612 58 L 665 76 L 625 95 L 638 145 L 594 116 L 550 145 L 563 95 L 503 76 L 555 58 Z" />
+        </clipPath>
+        {/* Keep the topper on its own independent mask so branch edges cannot clip it. */}
+        <clipPath id="tree-star-photo-clip" clipPathUnits="userSpaceOnUse">
+          <path d="M 594 2 L 617 58 L 683 75 L 628 99 L 643 158 L 594 121 L 545 158 L 560 99 L 505 75 L 571 58 Z" />
         </clipPath>
         <linearGradient id="tree-trunk-wood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#3b241b" />
@@ -84,6 +87,18 @@ const ChristmasTree = ({ lightsOn = false }) => (
         height="1295"
         preserveAspectRatio="none"
         clipPath="url(#christmas-tree-photo-clip)"
+      />
+
+      {/* Reuse the same cached source image, but clip the star independently. */}
+      <image
+        className="tree-star-photo"
+        href="/月下雪夜的温馨圣诞树.jpg"
+        x="0"
+        y="0"
+        width="1214"
+        height="1295"
+        preserveAspectRatio="none"
+        clipPath="url(#tree-star-photo-clip)"
       />
 
       <g className="tree-light-overlay" clipPath="url(#christmas-tree-photo-clip)">
