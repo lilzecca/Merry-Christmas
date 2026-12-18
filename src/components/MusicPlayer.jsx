@@ -9,19 +9,21 @@ const tracks = [
 
 const MusicPlayer = () => {
   const audioRefs = useRef([])
-  const gestureCleanupRef = useRef(() => {})
   const [activeTrack, setActiveTrack] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false)
   const [missing, setMissing] = useState([false, false])
 
+  // Prepare audio elements without starting playback or downloading tracks.
+  // Music starts only after the user presses the play button.
   useEffect(() => {
     let mounted = true
+
     const audios = tracks.map((track, index) => {
-      const audio = new Audio(track.src)
+      const audio = new Audio()
+      audio.src = track.src
       audio.loop = true
       audio.volume = 0.42
-      audio.preload = 'auto'
+      audio.preload = 'none'
       audio.addEventListener('error', () => {
         if (mounted) {
           setMissing(previous => previous.map((value, i) => i === index ? true : value))
@@ -32,65 +34,8 @@ const MusicPlayer = () => {
       return audio
     })
 
-    let gestureListenersActive = true
-    let startingFirstTrack = false
-
-    const removeGestureListeners = () => {
-      if (!gestureListenersActive) return
-      gestureListenersActive = false
-      window.removeEventListener('pointerdown', resumeFirstTrack, true)
-      window.removeEventListener('touchstart', resumeFirstTrack, true)
-      window.removeEventListener('keydown', resumeFirstTrack, true)
-    }
-    gestureCleanupRef.current = removeGestureListeners
-
-    const playFirstTrack = () => {
-      const first = audios[0]
-      if (!mounted || !first || startingFirstTrack || !first.paused) return
-      startingFirstTrack = true
-      const playback = first.play()
-      if (playback && typeof playback.then === 'function') {
-        playback.then(() => {
-          startingFirstTrack = false
-          if (mounted) {
-            setActiveTrack(0)
-            setPlaying(true)
-            setAutoplayBlocked(false)
-          }
-          removeGestureListeners()
-        }).catch(() => {
-          startingFirstTrack = false
-          if (mounted) setAutoplayBlocked(true)
-        })
-      } else {
-        startingFirstTrack = false
-        if (mounted) {
-          setActiveTrack(0)
-          setPlaying(true)
-          setAutoplayBlocked(false)
-        }
-        removeGestureListeners()
-      }
-    }
-
-    function resumeFirstTrack(event) {
-      if (event?.target?.closest?.('.music-control-button')) return
-      if (!audios[0]?.paused) {
-        removeGestureListeners()
-        return
-      }
-      playFirstTrack()
-    }
-
-    window.addEventListener('pointerdown', resumeFirstTrack, true)
-    window.addEventListener('touchstart', resumeFirstTrack, { capture: true, passive: true })
-    window.addEventListener('keydown', resumeFirstTrack, true)
-    playFirstTrack()
-
     return () => {
       mounted = false
-      removeGestureListeners()
-      gestureCleanupRef.current = () => {}
       audios.forEach(audio => {
         audio.pause()
         audio.removeAttribute('src')
@@ -114,14 +59,9 @@ const MusicPlayer = () => {
       await audio.play()
       setPlaying(true)
       setMissing(previous => previous.map((value, i) => i === activeTrack ? false : value))
-      if (activeTrack === 0) {
-        setAutoplayBlocked(false)
-        gestureCleanupRef.current()
-      }
     } catch {
       setPlaying(false)
       setMissing(previous => previous.map((value, i) => i === activeTrack ? Boolean(audio.error) : value))
-      if (activeTrack === 0) setAutoplayBlocked(true)
     }
   }
 
@@ -133,6 +73,8 @@ const MusicPlayer = () => {
     setActiveTrack(nextTrack)
     setPlaying(false)
 
+    // Switching while paused only changes the selected track.
+    // Switching while playing continues playback of the newly selected track.
     if (!wasPlaying) return
 
     const nextAudio = audioRefs.current[nextTrack]
@@ -156,11 +98,10 @@ const MusicPlayer = () => {
     >
       <div className="music-player">
         <div className="music-copy">
-          <span className="player-label">{playing ? '正在播放' : activeTrack === 0 && autoplayBlocked ? '点击播放背景音乐' : '圣诞背景音乐'}</span>
+          <span className="player-label">{playing ? '正在播放' : '点击播放背景音乐'}</span>
           <span className="player-track" aria-live="polite">{tracks[activeTrack].title}</span>
-          {missing[activeTrack] && <span className="music-hint" role="status">音乐文件暂时无法读取</span>}
-          {activeTrack === 0 && autoplayBlocked && !missing[0] && (
-            <span className="music-hint" role="status">浏览器可能需要手动启动</span>
+          {missing[activeTrack] && (
+            <span className="music-hint" role="status">音乐文件暂时无法读取，请检查音乐文件</span>
           )}
         </div>
         <div className="music-controls">
@@ -168,7 +109,8 @@ const MusicPlayer = () => {
             className={`music-control-button play-button ${playing ? 'playing' : ''}`}
             onClick={togglePlayback}
             type="button"
-            aria-label={playing ? '暂停背景音乐' : '播放背景音乐'}
+            aria-label={playing ? '暂停背景音乐' : '手动播放背景音乐'}
+            title={playing ? '暂停背景音乐' : '点击手动播放'}
           >
             {playing ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
