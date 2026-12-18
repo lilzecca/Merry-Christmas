@@ -39,6 +39,24 @@ const ChristmasTree = ({ lightsOn = false }) => (
       <defs>
         <clipPath id="christmas-tree-photo-clip" clipPathUnits="userSpaceOnUse">
           <path d={treeSilhouette} />
+          {/* Reveal the original snowy top boughs so the topper meets real foliage. */}
+          <path d="M 606 151
+            C 596 154 590 165 582 174
+            C 569 173 555 159 541 164
+            C 532 165 527 172 519 171
+            C 508 170 500 167 494 175
+            C 488 180 491 190 499 196
+            C 510 204 528 203 540 211
+            C 556 220 573 233 590 238
+            C 596 241 602 243 606 246
+            C 610 243 616 241 622 238
+            C 639 233 656 220 672 211
+            C 684 203 702 204 713 196
+            C 721 190 724 180 718 175
+            C 712 167 704 170 693 171
+            C 685 172 680 165 671 164
+            C 657 159 643 173 630 174
+            C 622 165 616 154 606 151 Z" />
         </clipPath>
         <radialGradient id="tree-star-halo-gradient">
           <stop offset="0%" stopColor="#ffe9a9" stopOpacity=".38" />
@@ -102,34 +120,7 @@ const ChristmasTree = ({ lightsOn = false }) => (
         clipPath="url(#christmas-tree-photo-clip)"
       />
 
-      {/* A small evergreen leader overlaps the crown to hide the seam beneath the topper. */}
-      <g className="tree-top-connector" aria-hidden="true">
-        <path
-          d="M 606 143 C 594 161 580 180 561 202 C 580 194 594 201 606 217 C 618 201 632 194 651 202 C 632 180 618 161 606 143 Z"
-          fill="#174d32"
-          stroke="#0d3a29"
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 606 151 C 600 169 590 181 575 196 M 606 151 C 612 169 622 181 637 196 M 606 159 L 606 211"
-          fill="none"
-          stroke="#3f8050"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 597 171 Q 586 181 576 193 M 615 171 Q 626 181 636 193"
-          fill="none"
-          stroke="#e7f0df"
-          strokeOpacity=".82"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <path d="M 606 183 L 606 209" stroke="#bd8c43" strokeWidth="3" strokeLinecap="round" />
-      </g>
-
-      <g className="tree-star-finial" aria-hidden="true">
+      <g className="tree-star-finial" aria-hidden="true" transform="translate(0 4)">
         <circle className="tree-star-halo" cx="606" cy="82" r="92" fill="url(#tree-star-halo-gradient)" />
         <path
           className="tree-star-outline"
