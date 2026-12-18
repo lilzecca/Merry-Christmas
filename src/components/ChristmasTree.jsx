@@ -104,6 +104,30 @@ const ChristmasTree = ({ lightsOn = true }) => (
         <path d="M130 98 C145 104 157 108 170 108 C183 108 195 104 210 98 M119 135 C139 145 154 149 170 149 C186 149 201 145 221 135 M94 190 C122 202 146 207 170 207 C194 207 218 202 246 190 M65 272 C103 286 139 292 170 292 C201 292 237 286 275 272 M49 327 C91 341 131 347 170 347 C209 347 249 341 291 327" fill="none" stroke="url(#boughEdge)" strokeWidth="3.2" strokeLinecap="round" opacity=".78" />
         <path d="M139 113 C151 124 160 127 170 127 C180 127 189 124 201 113 M121 158 C142 171 157 175 170 175 C183 175 198 171 219 158 M94 220 C124 235 150 240 170 240 C190 240 216 235 246 220 M77 292 C112 306 145 311 170 311 C195 311 228 306 263 292" fill="none" stroke="#0a392a" strokeOpacity=".42" strokeWidth="5" strokeLinecap="round" />
       </g>
+      <g className="tree-pine-needles" fill="none" strokeLinecap="round">
+        <path d="M145 81 l-13 7 M151 88 l-15 4 M195 81 l13 7 M189 88 l15 4
+          M127 119 l-15 8 M137 126 l-16 5 M213 119 l15 8 M203 126 l16 5
+          M106 171 l-18 10 M119 178 l-20 6 M234 171 l18 10 M221 178 l20 6
+          M84 249 l-21 12 M99 258 l-23 8 M256 249 l21 12 M241 258 l23 8
+          M76 309 l-22 10 M95 316 l-20 7 M264 309 l22 10 M245 316 l20 7"
+          stroke="#a4c59a" strokeOpacity=".5" strokeWidth="2.2" />
+        <path d="M157 74 l-6 8 M183 74 l6 8 M141 108 l-8 9 M199 108 l8 9
+          M119 153 l-10 10 M221 153 l10 10 M94 224 l-12 11 M246 224 l12 11
+          M78 286 l-12 10 M262 286 l12 10"
+          stroke="#0a392a" strokeOpacity=".48" strokeWidth="2.8" />
+      </g>
+      <g className="tree-garland-beads" fill="#f6d98f" stroke="#fff0c5" strokeWidth=".8">
+        <circle cx="167" cy="119" r="2.2" /><circle cx="205" cy="139" r="2.2" />
+        <circle cx="166" cy="179" r="2.2" /><circle cx="210" cy="207" r="2.2" />
+        <circle cx="181" cy="250" r="2.2" /><circle cx="143" cy="270" r="2.2" />
+        <circle cx="184" cy="314" r="2.2" /><circle cx="145" cy="350" r="2.2" />
+      </g>
+      <g className="tree-mini-snow" fill="#f4f5e8" opacity=".78">
+        <circle cx="151" cy="104" r="1.8" /><circle cx="188" cy="145" r="1.5" />
+        <circle cx="119" cy="193" r="1.8" /><circle cx="222" cy="224" r="1.7" />
+        <circle cx="83" cy="277" r="1.8" /><circle cx="260" cy="291" r="1.8" />
+        <circle cx="139" cy="333" r="1.5" /><circle cx="204" cy="359" r="1.7" />
+      </g>
       <g className="tree-bough-detail" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d="M170 67 C158 82 148 91 126 105 M170 67 C182 82 192 91 214 105" stroke="#75a982" strokeOpacity=".52" strokeWidth="3" />
         <path d="M145 116 C132 135 116 151 91 177 M195 116 C208 135 224 151 249 177" stroke="#6fa17b" strokeOpacity=".58" strokeWidth="4" />
