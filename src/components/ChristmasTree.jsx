@@ -40,11 +40,6 @@ const ChristmasTree = ({ lightsOn = false }) => (
         <clipPath id="christmas-tree-photo-clip" clipPathUnits="userSpaceOnUse">
           <path d={treeSilhouette} />
         </clipPath>
-        <radialGradient id="tree-star-halo">
-          <stop offset="0%" stopColor="#ffe7a0" stopOpacity=".34" />
-          <stop offset="48%" stopColor="#ffd66f" stopOpacity=".13" />
-          <stop offset="100%" stopColor="#ffd66f" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="tree-star-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fff8d9" />
           <stop offset="20%" stopColor="#f3c85d" />
@@ -103,7 +98,6 @@ const ChristmasTree = ({ lightsOn = false }) => (
       />
 
       <g className="tree-star-finial" aria-hidden="true">
-        <circle cx="588" cy="82" r="88" fill="url(#tree-star-halo)" />
         <path
           className="tree-star-outline"
           d="M 588 12 L 608 58 L 668 76 L 620 100 L 636 157 L 588 125 L 540 157 L 556 100 L 508 76 L 568 58 Z"
