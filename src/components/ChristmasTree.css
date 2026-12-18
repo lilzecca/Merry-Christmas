@@ -21,9 +21,6 @@
   transition: filter .22s ease;
 }
 
-.tree-top-connector {
-  pointer-events: none;
-}
 
 .tree-star-finial {
   pointer-events: none;
