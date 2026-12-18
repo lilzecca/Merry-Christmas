@@ -21,13 +21,26 @@
   transition: filter .22s ease;
 }
 
+.tree-top-connector {
+  pointer-events: none;
+}
+
 .tree-star-finial {
   pointer-events: none;
-  transition: opacity .22s ease;
+  transform-origin: 606px 84px;
+  transition: opacity .25s ease;
 }
 
 .tree-star-outline {
   paint-order: stroke fill;
+  transform-origin: 606px 84px;
+}
+
+.tree-star-halo,
+.tree-star-rays,
+.tree-star-sparkles {
+  opacity: 0;
+  transition: opacity .25s ease;
 }
 
 .tree-trunk {
@@ -68,11 +81,54 @@
 }
 
 .christmas-tree.lights-off .tree-star-finial {
-  opacity: .9;
+  opacity: .56;
+}
+
+.christmas-tree.lights-off .tree-star-outline {
+  stroke: #b99a56;
 }
 
 .christmas-tree.lights-on .tree-star-finial {
   opacity: 1;
+}
+
+.christmas-tree.lights-on .tree-star-halo {
+  opacity: .9;
+  animation: tree-star-halo-pulse 3.4s ease-in-out infinite;
+}
+
+.christmas-tree.lights-on .tree-star-rays {
+  opacity: .94;
+  animation: tree-star-rays-shine 2.8s ease-in-out infinite;
+}
+
+.christmas-tree.lights-on .tree-star-sparkles {
+  opacity: 1;
+  animation: tree-star-sparkle 2.4s ease-in-out infinite;
+}
+
+.christmas-tree.lights-on .tree-star-outline {
+  animation: tree-star-glint 3.2s ease-in-out infinite;
+}
+
+@keyframes tree-star-halo-pulse {
+  0%, 100% { opacity: .55; }
+  50% { opacity: .95; }
+}
+
+@keyframes tree-star-rays-shine {
+  0%, 100% { opacity: .62; }
+  50% { opacity: 1; }
+}
+
+@keyframes tree-star-sparkle {
+  0%, 100% { opacity: .5; }
+  45%, 60% { opacity: 1; }
+}
+
+@keyframes tree-star-glint {
+  0%, 100% { opacity: .94; }
+  50% { opacity: 1; }
 }
 
 .christmas-tree.lights-off .tree-light {
@@ -110,7 +166,12 @@
   }
 
   .tree-photo,
-  .tree-star-finial {
+  .tree-star-finial,
+  .tree-star-halo,
+  .tree-star-rays,
+  .tree-star-sparkles,
+  .tree-star-outline {
+    animation: none;
     transition: none;
   }
 }
