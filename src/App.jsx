@@ -45,7 +45,7 @@ function ForestPines({ trees, layer }) {
 }
 
 function App() {
-  const [lightsOn, setLightsOn] = useState(true)
+  const [lightsOn, setLightsOn] = useState(false)
 
   return (
     <main className="app">
