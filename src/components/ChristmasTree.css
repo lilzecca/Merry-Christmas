@@ -22,6 +22,92 @@
 }
 
 
+/* Small decorative strand physically bridges the star and the tree crown. */
+.tree-star-bridge {
+  pointer-events: none;
+  opacity: .28;
+  transition: opacity .22s ease;
+}
+
+.tree-star-bridge-wire,
+.tree-star-bridge-wire-shadow,
+.tree-star-bridge-wire-highlight {
+  transition: opacity .22s ease;
+}
+
+.tree-star-bridge-wire-shadow {
+  opacity: .34;
+}
+
+.tree-star-bridge-wire {
+  opacity: .62;
+}
+
+.tree-star-bridge-wire-highlight {
+  opacity: .52;
+}
+
+.tree-star-bridge-bulb-aura {
+  fill: #ffd978;
+  opacity: .08;
+  transition: opacity .22s ease;
+}
+
+.tree-star-bridge-bulb {
+  fill: #c9a45a;
+  stroke: #f4dfab;
+  stroke-width: 1;
+  opacity: .32;
+  transition: opacity .22s ease, fill .22s ease;
+}
+
+/* The existing page switch controls the bridge strand together with the tree. */
+.christmas-tree.lights-off .tree-star-bridge {
+  opacity: .42;
+}
+
+.christmas-tree.lights-off .tree-star-bridge-bulb-aura {
+  opacity: .04;
+}
+
+.christmas-tree.lights-off .tree-star-bridge-bulb {
+  fill: #92784a;
+  opacity: .36;
+}
+
+.christmas-tree.lights-on .tree-star-bridge {
+  opacity: 1;
+}
+
+.christmas-tree.lights-on .tree-star-bridge-wire {
+  opacity: .96;
+}
+
+.christmas-tree.lights-on .tree-star-bridge-wire-highlight {
+  opacity: .9;
+}
+
+.christmas-tree.lights-on .tree-star-bridge-bulb-aura {
+  opacity: .3;
+  animation: tree-star-bridge-aura 2.8s ease-in-out infinite;
+}
+
+.christmas-tree.lights-on .tree-star-bridge-bulb {
+  fill: #fff0b7;
+  opacity: .98;
+  animation: tree-star-bridge-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes tree-star-bridge-aura {
+  0%, 100% { opacity: .16; }
+  50% { opacity: .38; }
+}
+
+@keyframes tree-star-bridge-twinkle {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
 .tree-star-finial {
   pointer-events: none;
   transform-origin: 606px 84px;
@@ -167,7 +253,10 @@
   .tree-star-halo,
   .tree-star-rays,
   .tree-star-sparkles,
-  .tree-star-outline {
+  .tree-star-outline,
+  .tree-star-bridge,
+  .tree-star-bridge-bulb-aura,
+  .tree-star-bridge-bulb {
     animation: none;
     transition: none;
   }
