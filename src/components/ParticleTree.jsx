@@ -8,26 +8,26 @@ function random(min, max) {
 }
 
 function makeScene(isMobile) {
-  const treeCount = isMobile ? 680 : 1250
-  const spiralCount = Math.floor(treeCount * 0.7)
+  const treeCount = isMobile ? 1650 : 2900
+  const spiralCount = Math.floor(treeCount * 0.76)
   const tree = []
 
   for (let i = 0; i < spiralCount; i++) {
     const u = Math.random()
     const h = Math.pow(u, 1.6)
     const branchWave = Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU))
-    const baseR = Math.pow(1 - h, 1.1) * 3.2 * (1 + 0.65 * branchWave)
+    const baseR = Math.pow(1 - h, 1.1) * 3.65 * (1 + 0.72 * branchWave)
     const angle = u * 9 * TAU + random(-0.22, 0.22)
     const radius = baseR * random(0.85, 1.08)
     const midBoost = Math.max(0.15, 1 - Math.abs(h - 0.55) * 1.5)
     const g = Math.min(255, 155 + 90 * midBoost + random(-15, 20))
-    const b = Math.min(255, 185 + 70 * midBoost + random(-15, 35))
+    const b = Math.min(255, 65 + 45 * midBoost + random(-10, 18))
     const accent = Math.random() < 0.08
     tree.push({
       x: Math.cos(angle) * radius,
       y: 12 * h + 0.2,
       z: Math.sin(angle) * radius,
-      color: accent ? '#fff0b7' : `rgb(255,${g | 0},${b | 0})`,
+      color: accent ? '#ffe6a3' : `rgb(${random(30, 75) | 0},${g | 0},${b | 0})`,
       size: accent ? random(1.7, 2.5) : random(0.8, 1.65),
       alpha: random(0.72, 1),
     })
@@ -35,14 +35,14 @@ function makeScene(isMobile) {
 
   for (let i = spiralCount; i < treeCount; i++) {
     const h = Math.pow(Math.random(), 1.9)
-    const baseR = Math.pow(1 - h, 1.1) * 4.3 * (1 + 0.65 * Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU)))
+    const baseR = Math.pow(1 - h, 1.1) * 4.8 * (1 + 0.72 * Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU)))
     const radius = baseR * Math.sqrt(Math.random())
     const angle = random(0, TAU)
     tree.push({
       x: Math.cos(angle) * radius + random(-0.08, 0.08),
       y: 12 * h + 0.2 + random(-0.08, 0.08),
       z: Math.sin(angle) * radius + random(-0.08, 0.08),
-      color: `rgb(255,${random(165, 225) | 0},${random(190, 250) | 0})`,
+      color: Math.random() < 0.12 ? '#ffe5a1' : `rgb(${random(35, 85) | 0},${random(145, 225) | 0},${random(65, 125) | 0})`,
       size: random(0.75, 1.55),
       alpha: random(0.58, 0.92),
     })
@@ -141,10 +141,10 @@ export default function ParticleTree({ lightsOn = true }) {
       if (time - lastFrame < targetInterval) return
       const delta = Math.min(40, time - (lastFrame || time))
       lastFrame = time
-      if (!reduceMotion) angle += delta * 0.00016
+      if (!reduceMotion) angle += delta * 0.00062
 
       context.clearRect(0, 0, width, height)
-      const scale = Math.min(width / 17.5, height / 16.5) * 0.94
+      const scale = Math.min(width / 14.2, height / 13.8) * 1.02
       const cx = width * 0.5
       const groundY = height * 0.91
       const pitch = -0.18
@@ -223,7 +223,7 @@ export default function ParticleTree({ lightsOn = true }) {
   }, [lightsOn])
 
   return (
-    <div className="particle-tree" role="img" aria-label="缓慢旋转的蓝白色三维粒子圣诞树">
+    <div className="particle-tree" role="img" aria-label="缓慢旋转的绿色三维发光粒子圣诞树">
       <canvas ref={canvasRef} className="particle-tree-canvas" />
       <div className="particle-tree-caption" aria-hidden="true">A little universe, made of light</div>
     </div>
