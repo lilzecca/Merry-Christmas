@@ -1,6 +1,8 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import ChristmasTree from './components/ChristmasTree'
+import ParticleTree from './components/ParticleTree'
+import TreeSelector from './components/TreeSelector'
 import Snowfall from './components/Snowfall'
 import MusicPlayer from './components/MusicPlayer'
 import Countdown from './components/Countdown'
@@ -44,8 +46,25 @@ function ForestPines({ trees, layer }) {
   )
 }
 
+function getInitialTreeStyle() {
+  try {
+    return window.localStorage.getItem('christmas-tree-style') === 'particle' ? 'particle' : 'classic'
+  } catch {
+    return 'classic'
+  }
+}
+
 function App() {
   const [lightsOn, setLightsOn] = useState(false)
+  const [treeStyle, setTreeStyle] = useState(getInitialTreeStyle)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('christmas-tree-style', treeStyle)
+    } catch {
+      // The page still works when browser storage is unavailable.
+    }
+  }, [treeStyle])
 
   return (
     <main className="app">
@@ -67,9 +86,33 @@ function App() {
         <Countdown />
       </motion.header>
 
-      <section className="scene" aria-label="雪夜里的圣诞树">
+      <section className={`scene ${treeStyle === 'particle' ? 'scene-particle' : ''}`} aria-label="雪夜里的圣诞树">
         <div className="tree-aura" aria-hidden="true" />
-        <ChristmasTree lightsOn={lightsOn} />
+        <AnimatePresence mode="wait" initial={false}>
+          {treeStyle === 'classic' ? (
+            <motion.div
+              key="classic-tree"
+              className="tree-view classic-tree-view"
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.28 }}
+            >
+              <ChristmasTree lightsOn={lightsOn} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="particle-tree"
+              className="tree-view particle-tree-view"
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.28 }}
+            >
+              <ParticleTree lightsOn={lightsOn} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       <motion.section
@@ -79,6 +122,7 @@ function App() {
         transition={{ delay: 1.1, duration: 0.8 }}
         aria-label="圣诞互动"
       >
+        <TreeSelector value={treeStyle} onChange={setTreeStyle} />
         <button
           type="button"
           className={'lights-toggle ' + (lightsOn ? 'is-on' : 'is-off')}
