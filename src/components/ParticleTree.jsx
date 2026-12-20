@@ -51,7 +51,8 @@ function makeScene(isMobile) {
   const rings = [4.6, 6, 7.4, 8.8, 10.2]
   const groundCount = isMobile ? 180 : 320
   for (let i = 0; i < groundCount; i++) {
-    const radius = random(rings[Math.floor(Math.random() * rings.length)] - 0.42, rings[Math.floor(Math.random() * rings.length)] + 0.42)
+    const ring = rings[Math.floor(Math.random() * rings.length)]
+    const radius = random(ring - 0.42, ring + 0.42)
     const angle = random(0, TAU)
     const shade = random(205, 255) | 0
     ground.push({ x: Math.cos(angle) * radius, y: -0.22, z: Math.sin(angle) * radius, color: `rgb(${shade},${shade},255)`, size: random(0.65, 1.35), alpha: random(0.35, 0.8) })
