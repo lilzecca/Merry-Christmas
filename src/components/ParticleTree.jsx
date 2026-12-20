@@ -37,10 +37,11 @@ function makeScene(isMobile) {
     const h = Math.pow(Math.random(), 1.9)
     const baseR = Math.pow(1 - h, 1.1) * 4.3 * (1 + 0.65 * Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU)))
     const radius = baseR * Math.sqrt(Math.random())
+    const angle = random(0, TAU)
     tree.push({
-      x: Math.cos(random(0, TAU)) * radius + random(-0.08, 0.08),
+      x: Math.cos(angle) * radius + random(-0.08, 0.08),
       y: 12 * h + 0.2 + random(-0.08, 0.08),
-      z: Math.sin(random(0, TAU)) * radius,
+      z: Math.sin(angle) * radius + random(-0.08, 0.08),
       color: `rgb(255,${random(165, 225) | 0},${random(190, 250) | 0})`,
       size: random(0.75, 1.55),
       alpha: random(0.58, 0.92),
