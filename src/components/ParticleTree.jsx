@@ -33,7 +33,7 @@ function makeScene(isMobile) {
     })
   }
 
-  for ( (let i = spiralCount; i < treeCount; i++) {
+  for (let i = spiralCount; i < treeCount; i++) {
     const h = Math.pow(Math.random(), 1.9)
     const baseR = Math.pow(1 - h, 1.1) * 4.3 * (1 + 0.65 * Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU)))
     const radius = baseR * Math.sqrt(Math.random())
